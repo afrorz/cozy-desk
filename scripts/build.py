@@ -1181,6 +1181,10 @@ def build_post(p: dict, posts: list[dict]) -> str:
     html_ = mini_thumbs(p["html"], p)
     # 本文の写真は画面に近づいてから読む(2026-11-25 本人「最初の画像が表示されるのが遅い」。本文の重い写真が最初の写真と取り合っていた)
     html_ = re.sub(r"<img (?![^>]*\bloading=)", '<img loading="lazy" decoding="async" ', html_)
+    # 本文で写真が2枚以上続くときは、横に並べる(2026-11-30 本人「画像がでかすぎるので、横にならべよう」。色違いの写真が1枚ずつ画面いっぱいだった)
+    html_ = re.sub(r"(?:<p><img [^>]*></p>\s*){2,}",
+                   lambda m: '<div class="pics">' + re.sub(r'src="(http[^"]+)"', lambda s: f'src="{e(trimmed(html.unescape(s.group(1))))}"',  # 白い余白を切って物を大きく
+                                                            re.sub(r"</?p>", "", m.group(0))).strip() + "</div>\n", html_)
     # 最初の見出し「シロネの推しポイント」に、管理人シロネの顔をつける(2026-11-06 本人「こんな毎日に」は押し付けがましい)
     html_ = html_.replace("<h2>シロネの推しポイント</h2>",
         '<h2 class="oshi"><img src="/assets/shirone/face.png" alt="" width="48" height="49">シロネの推しポイント</h2>')
