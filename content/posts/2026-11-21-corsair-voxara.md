@@ -10,10 +10,8 @@ thumbnail: "https://assets.corsair.com/image/upload/c_pad,q_85,h_1200,w_1200,f_j
 thumbnail_alt: "白い筒の中がピンクと水色にやさしく光る、白いスタンドつきのマイク"
 thumbnail_credit: "CORSAIR 公式サイト"
 thumb_fit: true
-thumbnails:
-  - "https://assets.corsair.com/image/upload/c_pad,q_85,h_1200,w_1200,f_jpg/products/voxara/WHITE/VOXARA_WHT_01"
-  - "https://assets.corsair.com/image/upload/c_pad,q_85,h_1200,w_1200,f_jpg/products/voxara/WHITE/VOXARA_WHT_06"
-  - "https://assets.corsair.com/image/upload/c_limit,w_1200,f_jpg,q_auto/v1788470826/products/voxara/VOXARA_WHITE_LIFESTYLE_11.png"
+single_thumb: true   # 一覧は本人指定の写真1枚(12/5)
+card_image: "https://assets.corsair.com/image/upload/c_limit,w_1200,f_jpg,q_auto/v1788470831/products/voxara/VOXARA_WHITE_LIFESTYLE_14.png"
 price: "31,980円(掲載時点・CORSAIR 公式ストア)"
 q: "VOXARA ホワイト"
 stores: [rakuten, yahoo]

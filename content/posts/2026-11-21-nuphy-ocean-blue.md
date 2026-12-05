@@ -10,10 +10,8 @@ thumbnail: "https://cdn.shopify.com/s/files/1/0268/7297/1373/files/img_v3_0217k_
 thumbnail_alt: "透ける水色の Ocean Blue キーキャップ134個を、キーボードの並びに置いたところ。esc と enter は濃い青"
 thumbnail_credit: "NuPhy 公式サイト"
 thumb_fit: true
-thumbnails:   # 新着の大きいカードに並べる(セット全体、白いキーボードに付けた所、海の絵のキー)
-  - "https://cdn.shopify.com/s/files/1/0268/7297/1373/files/img_v3_0217k_124da52b-c835-41cc-bbf9-2bbe0601123g.webp?v=1795140947"
-  - "https://pbs.twimg.com/media/HXkOdkpbAAEfv3K?format=jpg&name=large"
-  - "https://pbs.twimg.com/media/HXkOhS1aUAA0pBI?format=jpg&name=large"
+single_thumb: true   # 一覧は本人指定の写真1枚(12/5)
+card_image: "https://pbs.twimg.com/media/HXkOdkpbAAEfv3K?format=jpg&name=large"
 price: "$39.90(掲載時点・NuPhy 公式ストアの通常価格。掲載時点では30%引きの $27.93)"
 colors:
   - {name: Ocean Blue, hex: "#A9CDF2"}

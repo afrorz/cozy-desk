@@ -529,6 +529,8 @@ def img_tag(p: dict) -> str:
         return (f'<span class="collage row" style="--n:{len(ts)}">' + "".join(
             f'<img src="{e(trimmed(t))}" alt="{e(p.get("thumbnail_alt") or p["title"])}" loading="lazy" referrerpolicy="no-referrer">'
             for t in ts) + "</span>")
+    if p.get("card_image"):  # 一覧のカードだけ別の写真(記事の一番上は thumbnail のまま。2026-12-05 本人が写真を指定)
+        return f'<img src="{e(sized(p["card_image"], 600))}" alt="{e(p.get("thumbnail_alt") or p["title"])}" loading="lazy" referrerpolicy="no-referrer">'
     if not p.get("thumbnail"):
         return icon(p["category"])
     src = trimmed(p["thumbnail"]) if p.get("thumb_fit") else sized(p["thumbnail"], 600)  # 白い背景の写真だけ寄せる
@@ -536,7 +538,7 @@ def img_tag(p: dict) -> str:
 
 
 def thumb(p: dict) -> str:
-    cls = "img" + (" fit" if p.get("thumb_fit") else "") + ("" if p.get("thumbnail") else " noimg")
+    cls = "img" + (" fit" if p.get("thumb_fit") and not p.get("card_image") else "") + ("" if p.get("thumbnail") else " noimg")
     return f'<div class="{cls}">{img_tag(p)}</div>'
 
 
@@ -697,7 +699,7 @@ def pcard(p: dict) -> str:
     tag = ""  # 一覧では値段を出さない(11/11 本人「値段を見て諦める人が多そう」。値段は記事の中で)
     colors = "".join(f'<i style="background:{e(c["hex"])}" title="{e(c["name"])}"></i>' for c in p.get("colors") or [])
     return (f'<a class="pcard single" href="{p["url"]}" data-f-kind="{p["kind"]}">'
-            f'<div class="img{" fit" if p.get("thumb_fit") else ""}{"" if p.get("thumbnail") else " noimg"}">{badge}{img_tag(p)}{tag}</div>'
+            f'<div class="img{" fit" if p.get("thumb_fit") and not p.get("card_image") else ""}{"" if p.get("thumbnail") else " noimg"}">{badge}{img_tag(p)}{tag}</div>'
             f'<div class="body"><h3>{e(p["title"])}</h3><div class="meta">{colors}</div>'
             f'<span class="jpnote">{e(p["summary"])}</span></div></a>')
 
