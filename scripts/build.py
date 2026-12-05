@@ -835,6 +835,16 @@ def build_archive(chunk: list[dict], n: int, total: int) -> str:
 
 # ── ページ ──────────────────────────────────────────────────
 
+def site_stats(posts: list[dict]) -> str:
+    """TOP の掲載数(2026-12-05 本人「現在の掲載数とか、載せたいな」)。記事のデータから数える(手で書かない)。
+    ガジェットは新作の物＋まとめに載せた物で、同じ名前は1つと数える。今週の新作は、ビルドした日から7日以内"""
+    names = {p.get("product") or p["title"] for p in posts if p["kind"] == "new"}
+    names |= {it["name"] for p in posts for it in p.get("products") or []}
+    week = sum(1 for p in posts if p["kind"] == "new" and (dt.date.today() - p["date"]).days < 7)
+    return (f'<p class="stats"><span><b>{len(names)}</b>点のガジェット</span>'
+            f'<span><b>{len(posts)}</b>本の記事</span><span>今週の新作 <b>{week}</b></span></p>')
+
+
 def build_index(posts: list[dict]) -> str:
     sc = CFG["scene"]
     pts = "\n".join(
@@ -859,6 +869,7 @@ def build_index(posts: list[dict]) -> str:
         <div class="scene-copy">
           <p class="hero-logo">cozy<i></i>desk</p>
           <h1>白と淡い色の、<br>デスク周りのガジェット</h1>
+          {site_stats(posts)}
           <p class="hint">気になる物を、絵の中で押してみて。</p>
         </div>
         <div class="stage">
