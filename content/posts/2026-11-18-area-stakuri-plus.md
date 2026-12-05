@@ -10,10 +10,8 @@ thumbnail: "https://www.area-powers.jp/product/others/4580897151734/2.jpg"
 thumbnail_alt: "白い箱の形のスマホスタンドの下から、お掃除道具の入った引き出しを出したところ"
 thumbnail_credit: "エアリア 公式サイト"
 thumb_fit: true
-thumbnails:
-  - "https://www.area-powers.jp/product/others/4580897151734/2.jpg"
-  - "https://www.area-powers.jp/product/others/4580897151734/5.jpg"
-  - "https://www.area-powers.jp/product/others/4580897151734/3.jpg"
+single_thumb: true   # 一覧は本人指定の写真1枚(12/5)
+card_image: "https://www.area-powers.jp/product/others/4580897151734/s1.jpg"
 price: "2,640円(掲載時点・エアリアダイレクト)"
 q: "MS-SSCL-WH"
 stores: [rakuten, amazon]

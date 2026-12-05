@@ -10,10 +10,7 @@ thumbnail: "https://assets.bosecreative.com/transform/0d8b1d7c-1d7b-47a5-818b-d4
 thumbnail_alt: "ななめ前から見たヘッドホン。ヘッドバンドがクリーム色で、耳あてが淡い水色"
 thumbnail_credit: "Bose 公式サイト"
 thumb_fit: true
-thumbnails:
-  - "https://assets.bosecreative.com/transform/0d8b1d7c-1d7b-47a5-818b-d46cc4630610/FY27_QCHIILE27-VanCrIceBlu_PDP_EcomGal1_Silo_1500x1120?format=jpg&quality=90&io=width:1200,transform:fit"
-  - "https://assets.bosecreative.com/transform/95d62665-b644-47da-b66a-604ea270d808/FY27_QCHIILE27-VanCrIceBlu_PDP_EcomGal4_Silo_1500x1120?format=jpg&quality=90&io=width:1200,transform:fit"
-  - "https://assets.bosecreative.com/transform/eabdd43a-9aac-4cd7-b375-3d22e37cb3c3/FY27_QCHIILE27-VanCrIceBlu_PDP_EcomGal5_Silo_1500x1120?format=jpg&quality=90&io=width:1200,transform:fit"
+single_thumb: true   # 一覧は本人指定の写真1枚(12/5)
 price: "46,200円(掲載時点・Bose 公式オンラインストア)"
 q: "QuietComfort Headphones 第2世代 バニラクリーム"
 stores: [amazon, rakuten, yahoo]
