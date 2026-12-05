@@ -562,6 +562,8 @@ def is_scene(src: str) -> bool:
 def multi_thumb(p: dict) -> str:
     """新着の大きいカード(PC)用: 写真を2〜3枚横に並べる(2026-11-14 本人「でかい表示のものは画像複数見せられないか」)。
     thumbnails: があればそれ、なければ一覧の写真＋記事の中の公式写真"""
+    if p.get("single_thumb"):  # 1枚で見せたい記事(2026-12-05 本人「3つならべずに、7色の写真のほうがかわいい」)
+        return ""
     srcs = list(p.get("thumbnails") or [])
     if not srcs:
         srcs = [p["thumbnail"]] if p.get("thumbnail") else []

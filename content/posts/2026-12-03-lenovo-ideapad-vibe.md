@@ -10,10 +10,7 @@ thumbnail: "https://p2-ofp.static.pub/ShareResource/optimized/pdp/ideapad/ideapa
 thumbnail_alt: "7色のノートPCを輪のように並べたところ。黄色、ピンクがかった紫、緑、紺、灰色、水色、コーラル"
 thumbnail_credit: "レノボ・ジャパン 公式サイト"
 thumb_fit: true
-thumbnails:   # 新着の大きいカードに並べる(色違い: ドリーミーバイオレット、チルブルー、ゼングリーン)
-  - "https://p2-ofp.static.pub/ShareResource/optimized/pdp/ideapad/ideapad-vibe-series/LEN101I0160/Oct-2026/gallery-14-laptop-rear.png"
-  - "https://p2-ofp.static.pub/ShareResource/optimized/pdp/ideapad/ideapad-vibe-series/LEN101I0160/Oct-2026/gallery-17-laptop-rear.png"
-  - "https://p2-ofp.static.pub/ShareResource/optimized/pdp/ideapad/ideapad-vibe-series/LEN101I0160/Oct-2026/gallery-13-laptop-rear.png"
+single_thumb: true   # 7色の写真1枚で見せる(12/5 本人)
 price: "236,280円から(掲載時点・税込・レノボ発表の価格)"
 colors:
   - {name: チルブルー, hex: "#C3D9DA"}
