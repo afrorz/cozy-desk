@@ -16,7 +16,7 @@ thumbnails:
   - "https://cdn.shopify.com/s/files/1/0747/3768/0702/files/MR4MKII_MW6T_4_b76e0bd7-9e58-4727-8a69-bff582530f02.jpg?v=1795509757"
 price: "44,880円(掲載時点・EDIFIER 公式ストア)"
 q: "EDIFIER MW6T ホワイト"
-stores: [rakuten]
+stores: [rakuten, amazon]
 official: {store: edifier, url: "https://www.edifier.jp/products/edifier-mw6t"}
 colors:
   - {name: ホワイト, hex: "#F2F1EE"}

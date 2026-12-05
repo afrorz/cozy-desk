@@ -15,6 +15,8 @@ thumbnails:   # 新着の大きいカードに並べる(ななめ前、反対の
   - "https://www.mouse-jp.co.jp/img/item/mouse/mouse_CA_AXB19/2611_gallery02_mouse_ca.jpg"
   - "https://www.mouse-jp.co.jp/img/item/mouse/mouse_CA_AXB19/2611_gallery05_mouse_ca.jpg"
 price: "99,800円から(掲載時点・税込・マウスコンピューター公式通販)"
+q: "mouse CA-A5A01"
+stores: [rakuten, yahoo]
 colors:
   - {name: ホワイト, hex: "#F3F4F4"}
 sources:
