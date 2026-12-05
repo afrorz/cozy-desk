@@ -3,7 +3,8 @@ title: "モニターの下にすっきり置ける、白いサウンドバー4�
 date: 2026-11-19
 category: speaker
 kind: buy
-card_items: [1, 2, 3, 4]   # 記事一覧のカードに並べる物の番号(4つ)
+card_image: "https://www.princeton.co.jp/sites/default/files/2023-10/edg1500bar_p05.jpg"   # 一覧は EDIFIER HECATE 1枚(12/5 本人)
+card_fit: true
 summary: "モニターの下や前に置ける、白い PC 用サウンドバーを4つ集めました。どれも横幅23〜43cm で、USB でパソコンから電気をとります。EDIFIER・Creative・エレコムの、日本で今買える白いモデルです。"
 thumbnail: "https://img.creative.com/images/products/large/pdt_24462.png"
 thumbnail_alt: "横長で白い、Creative Sound Blaster GS3 のホワイト"
