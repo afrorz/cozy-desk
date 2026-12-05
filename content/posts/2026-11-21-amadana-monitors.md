@@ -3,7 +3,7 @@ title: "木目の台座がのぞく、amadana の白いモニター4選"
 date: 2026-11-21
 category: monitor
 kind: buy
-card_items: [1, 2, 3, 4]   # 記事一覧のカードに並べる物の番号(4つ)
+single_thumb: true   # 一覧はメインの写真1枚(12/5 本人)
 summary: "日本のデザイン家電ブランド amadana が、Acer と組んで作った白いモニターを4つ集めました。台座の角に木目の色の板がのぞく23.8型・27型と、金属の質感の15.6型の持ち運べるモニター(タッチ対応もあり)です。"
 thumbnail: "https://cdn.shopify.com/s/files/1/0719/6658/9067/files/189482259_o1.webp?v=1794969715"
 thumbnail_alt: "白い amadana DS10 をななめ前から見たところ。白い台座の角に、木目の色の板"
