@@ -15,8 +15,7 @@ thumbnails:
   - "/assets/thumbs/cherry-mx30s-pro-nbl-jigglypuff-3.jpg"
 price: "499元(掲載時点・中国の CHERRY 天猫旗艦店)"
 colors:
-  - {name: ピンク, hex: "#F2C4D2"}
-  - {name: 青緑, hex: "#2FB2BE"}
+  - {name: プリン(ピンク×青緑), hex: "#F2C4D2"}
 alt_q: "キーボード ピンク"
 japan: |
   掲載時点では、このプリンのキーボードを日本のお店で見つけられませんでした。
