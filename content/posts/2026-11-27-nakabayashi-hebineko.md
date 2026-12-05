@@ -9,10 +9,7 @@ summary: "ナカバヤシから、猫の顔とへびのように長い体のリ�
 thumbnail: "https://prcdn.freetls.fastly.net/release_image/98606/259/98606-259-95f6c227d3e6838fc5dc26866ac5953d-3900x2600.jpg"
 thumbnail_alt: "白いキーボードの手前に、ベージュ・グレー・グリーン・イエローの4匹のへびねこが、長い体を丸めて並んでいる"
 thumbnail_credit: "ナカバヤシ(PR TIMES)"
-thumbnails:   # 新着の大きいカードに並べる(4色、のばした所、腕に巻いた所)
-  - "https://prcdn.freetls.fastly.net/release_image/98606/259/98606-259-95f6c227d3e6838fc5dc26866ac5953d-3900x2600.jpg"
-  - "https://prcdn.freetls.fastly.net/release_image/98606/259/98606-259-036490206ff76fbe3df3628a2dc5fa88-3900x2600.jpg"
-  - "https://prcdn.freetls.fastly.net/release_image/98606/259/98606-259-4cf7a97893cf1846bb5628881121370c-3900x2600.jpg"
+single_thumb: true   # 4匹の写真1枚で見せる(12/5 本人)
 price: "2,970円(メーカー希望小売価格・税込・掲載時点)"
 colors:
   - {name: ベージュ, hex: "#E3D6CC"}
