@@ -10,10 +10,7 @@ thumbnail: "https://cdn.shopify.com/s/files/1/0747/3768/0702/files/M90_MW6T_4.jp
 thumbnail_alt: "白い四角いサブウーファーと、白い小さなスピーカー2台が並んでいる"
 thumbnail_credit: "EDIFIER 公式ストア"
 thumb_fit: true
-thumbnails:
-  - "https://cdn.shopify.com/s/files/1/0747/3768/0702/files/M90_MW6T_4.jpg?v=1795509205"
-  - "https://cdn.shopify.com/s/files/1/0747/3768/0702/files/2_8e42b68a-a3f4-4f4f-b2cb-959b5f676efe.png?v=1795500912"
-  - "https://cdn.shopify.com/s/files/1/0747/3768/0702/files/MR4MKII_MW6T_4_b76e0bd7-9e58-4727-8a69-bff582530f02.jpg?v=1795509757"
+single_thumb: true   # 表紙の写真1枚で見せる(12/5 本人)
 price: "44,880円(掲載時点・EDIFIER 公式ストア)"
 q: "EDIFIER MW6T ホワイト"
 stores: [rakuten, amazon]
