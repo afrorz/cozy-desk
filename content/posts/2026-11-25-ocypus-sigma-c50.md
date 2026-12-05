@@ -11,10 +11,7 @@ thumbnail_alt: "白いPCケースをななめ前から。前と角はガラス�
 thumbnail_credit: "Ocypus 公式サイト"
 thumb_fit: true
 hero_light: true   # 公式の写真が重い(0.9MB)ので、最初の写真は余白を切って軽くした物を出す
-thumbnails:   # 新着の大きいカードに並べる(ななめ前、反対のななめ前、机に置いた所)
-  - "https://www.ocypus.com/uploads/image/20261109/4c623ed08a610dfca068372e28d53527.png"
-  - "https://www.ocypus.com/uploads/image/20261109/227a3ea1c0edd3343bfb059d11fd6edf.png"
-  - "https://www.ocypus.com/uploads/image/20261109/e45e3f18ffb0f78a58c294b527ec619d.jpg"
+single_thumb: true   # 一覧はメインの写真1枚(12/5 本人)
 colors:
   - {name: ホワイト(WH), hex: "#F4F4F2"}
 alt_q: "PCケース ホワイト Micro-ATX ピラーレス"

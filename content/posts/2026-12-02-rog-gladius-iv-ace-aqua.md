@@ -10,10 +10,7 @@ thumbnail: "https://dlcdnwebimgs.asus.com/gain/415CD536-ABCD-429D-B5E2-40B122C05
 thumbnail_alt: "アクアブルーの Gladius IV Ace をななめ上から見たところ。背中に黒い ROG のマーク"
 thumbnail_credit: "ROG 公式サイト"
 thumb_fit: true
-thumbnails:
-  - "https://dlcdnwebimgs.asus.com/gain/415CD536-ABCD-429D-B5E2-40B122C058A2/w1000/h732"
-  - "https://dlcdnwebimgs.asus.com/gain/35A1BADF-FD62-4D6B-8EDD-E70126526745/w1000/h732"
-  - "https://dlcdnwebimgs.asus.com/gain/BC7B231B-3278-4A10-ACFF-4F168469E586/w1000/h732"
+single_thumb: true   # 一覧はメインの写真1枚(12/5 本人)
 price: "市場想定価格26,080円(掲載時点)"
 q: "ROG Gladius IV Ace アクアブルー"
 stores: [amazon]
