@@ -9,10 +9,7 @@ summary: "CHERRY のキーボード「MX3.0S PRO NBL」に、ポケモンのプ�
 thumbnail: "/assets/thumbs/cherry-mx30s-pro-nbl-jigglypuff-1.jpg"
 thumbnail_alt: "青緑のふちのキーボード。ピンクとグレーのキーの左半分に、ウインクするプリンの絵。上でマイクを持ったプリンが歌っている"
 thumbnail_credit: "CHERRY 天猫旗艦店"
-thumbnails:
-  - "/assets/thumbs/cherry-mx30s-pro-nbl-jigglypuff-1.jpg"
-  - "/assets/thumbs/cherry-mx30s-pro-nbl-jigglypuff-2.jpg"
-  - "/assets/thumbs/cherry-mx30s-pro-nbl-jigglypuff-3.jpg"
+single_thumb: true   # 一覧はメインの写真1枚(12/6 本人)
 price: "499元(掲載時点・中国の CHERRY 天猫旗艦店)"
 colors:
   - {name: プリン(ピンク×青緑), hex: "#F2C4D2"}
