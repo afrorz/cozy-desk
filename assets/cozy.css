@@ -1029,3 +1029,5 @@ footer .wrap { position: relative; }
   .pager-gap { min-width: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .cn-arrow { transition: none; } }
+/* 見出しの無い2列の表(大きさと使い方など)は、左の項目名を折り返さない(2026-12-07 本人「タイトル行を2行にしないで」) */
+.prose table:has(thead th:empty) td:first-child { white-space: nowrap; }
