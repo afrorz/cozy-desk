@@ -89,7 +89,7 @@ def load(src: str) -> Image.Image:
     return im.convert("RGB")
 
 
-def photo_card(c: dict, credit: str, out: Path) -> None:
+def photo_card(c: dict, credit: str, out: Path, first: bool = False) -> None:
     sub = c.get("sub", "")
     top = 440 if sub else 400
     base = frame_base(c.get("credit", credit), top)
@@ -118,7 +118,8 @@ def photo_card(c: dict, credit: str, out: Path) -> None:
         cw, ch = round(BW * zmax / z), round(BH * zmax / z)
         x0, y0 = (photo.width - cw) // 2, (photo.height - ch) // 2
         fr.paste(photo.crop((x0, y0, x0 + cw, y0 + ch)).resize((BW, BH), Image.BILINEAR), (48, top), mask)
-        draw_head(fr, lines, subs, t)
+        # 1コマ目は見出しを最初から出しておく(Instagram の表紙は動画の最初のコマになるため。12/9 mirumi の表紙が空だった)
+        draw_head(fr, lines, subs, t + 10 if first else t)
         fr.save(pr.stdin, "PNG", compress_level=1)
     pr.stdin.close()
     if pr.wait():
@@ -159,7 +160,7 @@ def main() -> None:
     parts, durs = [], []
     for i, c in enumerate(spec["cards"]):
         p = tmp / f"seg{i}.mp4"
-        (video_card(c, credit, p, tmp) if c.get("video") else photo_card(c, credit, p))
+        (video_card(c, credit, p, tmp) if c.get("video") else photo_card(c, credit, p, first=i == 0))
         parts.append(p)
         durs.append(float(c.get("dur", 2.0 if c.get("video") else 2.4)))
     lst = tmp / "list.txt"
@@ -170,15 +171,17 @@ def main() -> None:
                     "-movflags", "+faststart", str(out)], check=True)
     if spec.get("caption"):
         stem.with_suffix(".txt").write_text(spec["caption"].rstrip() + "\n", encoding="utf-8")
-    # 各コマの終わり近く(見出しが出そろった所)を横に並べた確認用の1枚
+    # 確認用の1枚: 左端に表紙(完成した動画の最初のコマ)、そのあと各コマの終わり近く(見出しが出そろった所)
     s = 0.3
     fw, fh = round(W * s), round(H * s)
-    sheet = Image.new("RGB", (len(parts) * (fw + 10) + 10, fh + 20), (200, 200, 200))
-    for i, (p, d) in enumerate(zip(parts, durs)):
+    shots = [(out, 0.0)] + [(p, max(d - 0.4, 0)) for p, d in zip(parts, durs)]
+    sheet = Image.new("RGB", (len(shots) * (fw + 10) + 10, fh + 20), (200, 200, 200))
+    for i, (p, ss) in enumerate(shots):
         j = tmp / f"chk{i}.jpg"
-        subprocess.run([FF, "-y", "-loglevel", "error", "-ss", str(max(d - 0.4, 0)), "-i", str(p),
+        subprocess.run([FF, "-y", "-loglevel", "error", "-ss", str(ss), "-i", str(p),
                         "-frames:v", "1", str(j)], check=True)
         sheet.paste(Image.open(j).resize((fw, fh), Image.LANCZOS), (10 + i * (fw + 10), 10))
+    ImageDraw.Draw(sheet).rectangle([6, 6, fw + 13, fh + 13], outline=(230, 60, 60), width=4)  # 表紙は赤枠
     sheet.save(f"{stem}-sheet.jpg", quality=88)
     print(out, f"{sum(durs):.1f}秒", out.stat().st_size // 1024, "KB")
 

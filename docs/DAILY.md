@@ -156,6 +156,7 @@ D:\MyDocument\ClaudeApp\shorts\gadget-shorts\.venv\Scripts\python.exe scripts\ig
 ```
 
 3. `-sheet.jpg` を開いて全コマを見る。物の欠け・文字のはみ出し・場面の混ざりがあれば直して作り直す
+   - **左端の赤枠は表紙**(動画の最初のコマ。Instagram の一覧にはこれが出る)。見出しと物がはっきり映っていなければ直す。12/8 の mirumi は1コマ目の公式動画がぼやけた所から始まっていて、一覧の表紙が空の箱になった。1コマ目は写真にするのが確実(写真の1コマ目は見出しが最初から出る)。動画にするなら、`start` を物がくっきり映ったコマに合わせる
 4. 本人の会話「CozyDesk」(`local_c109053f-1b27-4078-9ff5-bb99564b74fe`)へ `mcp__ccd_session_mgmt__send_message`(ToolSearch で読み込む)で知らせる。中身: 何の物か、動画と投稿文のファイルの場所(`instagram/reels/<…>.mp4` と `.txt`)、「この会話で動画を送って見せ、OK と時刻をもらったら投稿する」。その会話の Claude が SendUserFile で動画を本人に見せ、OK のあと予約(1回だけの予定タスク)か Chrome で投稿する
 5. `instagram/` は git に入れない(作業場所)
 
