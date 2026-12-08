@@ -139,6 +139,26 @@ node scripts/push-cozy.mjs "D:/MyDocument/ClaudeApp/media/CozyDesk/x/drafts/<今
 
 `200 {"created":1,...}` が返れば終わり。
 
+## 5.5 Instagram のリールを作り、本人の会話へ見せる(2026-12-08〜)
+
+12/8 本人決定: Cozy Desk の Instagram(@cozy_desk.jp)にも、新作ごとにリールを出す。自動では投稿しない。**作って本人に見せ、本人が OK と時刻を言ったら、その会話の Claude が Chrome で出す**(鍵を使う自動投稿はやめた)。見本は YUNZII(12/3)・mirumi(12/8)。
+
+1. 台本 `instagram/reels/<今日の日付>-<名前>.json` を書く(書き方は `scripts/ig_reel.py` の先頭。例 `instagram/reels/2026-12-08-nakabayashi-kando-side-wheel.json`)
+   - コマは3〜6。1コマ目は物全体の写真か、物が動く公式動画の場面。見出しは「えっ」と思う言い切り(2行・1行12字くらい)、小さい字にメーカー名と物の名前
+   - 2コマ目からは、記事の写真・2.5 で使った公式動画の場面で、色違い・使っている所・形の違いを1コマ1つ。最後のコマの小さい字は「詳しくは、プロフィールのリンクから」
+   - 白背景の切り抜き写真は `"fit": true`。動画の場面は、記事のカットと同じく別の場面が混ざらない所を選ぶ
+   - 見出しは公式で確かめた事実だけ。否定・技適・日本で買えるかは書かない
+   - `caption` は 1行目のつかみ → 2〜3文で何の物か → 色・種類 → 「値段と買えるお店は、プロフィールのリンクから。」→ タグ6つまで(メーカー・物の種類・#デスク周り #淡色インテリア など)。#PR は付けない
+2. 作る(gadget-shorts の Python で):
+
+```bash
+D:\MyDocument\ClaudeApp\shorts\gadget-shorts\.venv\Scripts\python.exe scripts\ig_reel.py instagram\reels\<今日の日付>-<名前>.json
+```
+
+3. `-sheet.jpg` を開いて全コマを見る。物の欠け・文字のはみ出し・場面の混ざりがあれば直して作り直す
+4. 本人の会話「CozyDesk」(`local_c109053f-1b27-4078-9ff5-bb99564b74fe`)へ `mcp__ccd_session_mgmt__send_message`(ToolSearch で読み込む)で知らせる。中身: 何の物か、動画と投稿文のファイルの場所(`instagram/reels/<…>.mp4` と `.txt`)、「この会話で動画を送って見せ、OK と時刻をもらったら投稿する」。その会話の Claude が SendUserFile で動画を本人に見せ、OK のあと予約(1回だけの予定タスク)か Chrome で投稿する
+5. `instagram/` は git に入れない(作業場所)
+
 ## 6. 報告
 
-1〜3行で、日本語で書く: 何の記事を書いたか(国内か海外か)、記事の URL、X の下書きを送ったか。書かなかった日はその理由。
+1〜3行で、日本語で書く: 何の記事を書いたか(国内か海外か)、記事の URL、X の下書きを送ったか、リールを作って CozyDesk の会話へ知らせたか。書かなかった日はその理由。
