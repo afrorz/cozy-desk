@@ -118,7 +118,7 @@ git add content assets/x assets/clips assets/thumbs && git -c commit.gpgsign=fal
   "title": "<記事のタイトル>",
   "articleUrl": "https://cozydesk.gadgetterminal.com/p/<名前>/",
   "text": "<1〜2行の一言>\n#<メーカー> #<型番> #<物の種類> #desksetup",
-  "reply": "<記事で見られる物＋「値段・お店はこちら」の短い1行>\nhttps://cozydesk.gadgetterminal.com/p/<名前>/",
+  "reply": "<記事で見られる物＋「値段・お店はこちら」の短い1行>\nhttps://cozydesk.gadgetterminal.com/p/<名前>/\n#<メーカー>",
   "images": ["https://cozydesk.gadgetterminal.com/assets/x/<今日の日付>-<名前>-1.jpg", "…-2.jpg", "…-3.jpg"],
   "memo": "<確かめた所: 公式の発表日・値段・色の出どころ>"
 }]
@@ -130,6 +130,7 @@ git add content assets/x assets/clips assets/thumbs && git -c commit.gpgsign=fal
 - **本文に `#PR` は入れない**(11/22 本人。広告の印は、本人が投稿するときに X の「有料パートナーシップ」をオンにして付ける。X_POSTING.md の「広告の示し方」)。リンクは返信(`reply`)に置く
 - **最後の行は `#<メーカー> #<型番> #<物の種類> #desksetup`**(11/9 本人、GT と同じくメーカーに気づいてもらうため。物の種類は11/22 に #PR を外した枠に入れた。ヘッドホン・キーボード・マウス・デスクライト のように、X で検索される日本語のふつうの呼び名)。メーカー名は日本の公式サイト・公式 X で使っている書き方(パナソニック・ソニー・AULA など)。型番は空白とハイフンを詰める(`RB-HJ800` → `#RBHJ800`。ハイフンでタグが切れるため)。型番の無い物は製品名を詰めて使う。タグは4つまで
 - **返信は URL だけにしない**(11/9 本人「URLだけ？！」)。1行目に、記事を開くと見られる物(ほかの色の写真・動画・大きさ)と「値段と、予約できるお店(買えるお店)もここに」を短く書き、2行目に URL。例: 「梅染と漆黒の写真、値段とお店はこちら」。お店が無い物は値段・写真だけにする
+- **返信の3行目はメーカー名のタグ1つ**(12/11 本人「メーカーがリポストしてくれて閲覧数が跳ね上がるときがある」)。本文の最後の行の `#<メーカー>` と同じ書き方。タグはそれ1つだけ
 - 送る:
 
 ```bash
