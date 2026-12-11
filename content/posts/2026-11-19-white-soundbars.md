@@ -10,6 +10,7 @@ thumbnail: "https://img.creative.com/images/products/large/pdt_24462.png"
 thumbnail_alt: "横長で白い、Creative Sound Blaster GS3 のホワイト"
 thumbnail_credit: "クリエイティブ・メディア 公式サイト"
 thumb_fit: true
+hero_light: true   # 公式の写真の置き場所が遅い(約1.2秒)ので、余白を切って軽くした物を出す
 colors:
   - {name: ホワイト, hex: "#F5F5F3"}
 products:

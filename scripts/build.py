@@ -1178,7 +1178,7 @@ def build_post(p: dict, posts: list[dict]) -> str:
         # Ocypus の 0.9MB の PNG)。カード用の写真と同じ例外の扱いで、物そのものには手を加えない。
         # 余白を切ると物が大きく写り見た目が変わるので、front matter に hero_light: true を書いた記事だけ(今は Ocypus C50)
         hero = sized(p["thumbnail"], 1000)
-        if p.get("hero_light") and p.get("thumb_fit") and hero == p["thumbnail"]:
+        if p.get("hero_light") and p.get("thumb_fit"):  # 置き場所が遅いときも(12/11 AULA・Creative・Pixio)
             hero = trimmed(p["thumbnail"], 1000, size=1400)
         fig = (f'<figure class="board{" fit" if p.get("thumb_fit") else ""}"><img src="{e(hero)}" fetchpriority="high" '
                f'alt="{e(p.get("thumbnail_alt") or p["title"])}" referrerpolicy="no-referrer"></figure>'

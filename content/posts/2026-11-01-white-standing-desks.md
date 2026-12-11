@@ -9,6 +9,7 @@ thumbnail: "https://pixiogaming.jp/cdn/shop/files/pxds1200ewh_item.png?v=1762855
 thumbnail_alt: "天板も脚も白い電動昇降デスク"
 thumbnail_credit: "Pixio 公式ストア"
 thumb_fit: true
+hero_light: true   # 公式の写真の置き場所が遅い(約1.2秒)ので、余白を切って軽くした物を出す
 colors:
   - {name: ホワイト, hex: "#F7F6F2"}
 products:
