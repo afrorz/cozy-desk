@@ -217,8 +217,8 @@ POST_INNER = """
     <div class="sa-shirone"><img src="/assets/shirone/face.png" alt="" width="34"><span class="sa-ask">写真を選んでください</span></div>
     <div class="sa-editor" hidden>
       <h2>札を付ける物</h2>
-      <p class="sa-help">Cozy Desk に載っている物なら、名前を少し打つだけで出てきます。</p>
-      <input class="sa-q" placeholder="物の名前（例: みるみ）" autocomplete="off">
+      <p class="sa-help">メーカー名を打つと、Cozy Desk で紹介している物が候補に出ます。</p>
+      <input class="sa-q" placeholder="物の名前（例: ニトリ、FlexiSpot E7）" autocomplete="off">
       <ul class="sugg" hidden></ul>
       <input class="sa-url" placeholder="お店の URL（なくても大丈夫・自分の紹介リンクでも可）" inputmode="url">
       <div class="sa-row"><button type="button" class="btn sa-del">この札を消す</button><button type="button" class="btn buy sa-ok">決める</button></div>
