@@ -1122,6 +1122,7 @@ footer .wrap { position: relative; }
 .st-pending { color: var(--oak-d); } .st-public { color: #4f6b45; } .st-rejected { color: #a2523e; }
 .sa-login, .sa-nick { background: var(--milk); border-radius: 22px; padding: 22px; max-width: 520px; }
 .sa-nick form, .sa-devlogin { display: flex; gap: 8px; align-items: flex-start; }
+.sa [hidden] { display: none !important; }
 .sa-review { display: grid; grid-template-columns: 1.3fr 1fr; gap: 22px; background: var(--milk); border-radius: 22px; padding: 16px; margin-bottom: 18px; font-size: 13.5px; }
 .sa-review ol { padding-left: 20px; }
 .sa-rules { max-width: 760px; }
