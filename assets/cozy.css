@@ -1103,7 +1103,7 @@ footer .wrap { position: relative; }
 .sa .sugg img { width: 34px; height: 34px; object-fit: contain; background: #fff; border-radius: 8px; flex: 0 0 auto; }
 .sa .sugg small { display: block; font-size: 11px; color: var(--mute); }
 .sa-row { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
-.sa-row .btn, .sa .go .btn, .sa-devlogin .btn, .sa-nick .btn { font: inherit; font-size: 13px; cursor: pointer; padding: 6px 16px; }
+.sa-row .btn, .sa .go .btn, .sa-devlogin .btn, .sa-nick .btn { font: inherit; font-size: 13px; cursor: pointer; padding: 6px 16px; white-space: nowrap; flex-shrink: 0; }
 .sa .btn:disabled { opacity: .45; cursor: default; }
 .sa-list { margin: 0 0 6px; padding-left: 0; list-style: none; font-size: 13.5px; }
 .sa-list small { color: var(--mute); font-size: 11px; }
