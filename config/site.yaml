@@ -17,6 +17,9 @@ site:
   # 紹介リンクのクリック計測の受け口(x-poster の gtClick。2026-12-05〜)。空なら出さない
   click_beacon_url: "https://asia-northeast1-tamakostock.cloudfunctions.net/gtClick"
   search_console_verification: ""
+  # SHIRO ARCHIVE(読者の机の投稿)の受け口(archive/ の Worker)と、Google ログインのクライアント ID(秘密ではない)
+  archive_api: "https://archive-api.gadgetterminal.com"
+  google_client_id: "397368309346-6ohmet3tlepha1brqsbjrnmhp9d0suak.apps.googleusercontent.com"
 
 # 紹介リンク(もしも)。{url} に楽天・Amazon・Yahoo の検索ページのURL(エンコード済み)が入る。GT と同じ書き方
 # もしもでこのサイトを登録して提携が通るまでは空のままにする

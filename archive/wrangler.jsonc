@@ -1,0 +1,38 @@
+// SHIRO ARCHIVE(読者の机の投稿)の受け口。仕組みは src/index.js の先頭。
+//   npx wrangler deploy                                              # 公開
+//   npx wrangler d1 execute cozy-archive --remote --file schema.sql  # 表を作る(初回・足したとき)
+//   npx wrangler secret put ADMIN_EMAILS     # 承認する人のメール(カンマ区切り。公開リポジトリなのでここに書かない)
+//   npx wrangler dev --env dev               # 手元で動かす(http://localhost:8787、偽のログインあり)
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cozy-archive",
+  "main": "src/index.js",
+  "compatibility_date": "2026-10-01",
+  "routes": [{ "pattern": "archive-api.gadgetterminal.com", "custom_domain": true }],
+  "d1_databases": [
+    { "binding": "DB", "database_name": "cozy-archive", "database_id": "8ca69d13-77f4-48d3-ad32-0dc1a5f42251" }
+  ],
+  "r2_buckets": [{ "binding": "IMG", "bucket_name": "cozy-archive" }],
+  "vars": {
+    "IMG_ORIGIN": "https://img-archive.gadgetterminal.com",
+    "ALLOW_ORIGINS": "https://cozydesk.gadgetterminal.com,http://localhost:8790",
+    // Google のログインの「クライアント ID」(秘密ではない。画面にも同じ物を置く)
+    "GOOGLE_CLIENT_ID": "397368309346-6ohmet3tlepha1brqsbjrnmhp9d0suak.apps.googleusercontent.com"
+  },
+  "observability": { "enabled": true },
+  "env": {
+    "dev": {
+      "d1_databases": [
+        { "binding": "DB", "database_name": "cozy-archive", "database_id": "8ca69d13-77f4-48d3-ad32-0dc1a5f42251" }
+      ],
+      "r2_buckets": [{ "binding": "IMG", "bucket_name": "cozy-archive" }],
+      "vars": {
+        "IMG_ORIGIN": "http://localhost:8787/img",
+        "ALLOW_ORIGINS": "http://localhost:8790",
+        "GOOGLE_CLIENT_ID": "397368309346-6ohmet3tlepha1brqsbjrnmhp9d0suak.apps.googleusercontent.com",
+        "DEV_LOGIN": "1",
+        "ADMIN_EMAILS": "admin@example.test"
+      }
+    }
+  }
+}

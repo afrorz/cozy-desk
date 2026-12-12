@@ -72,6 +72,7 @@ ICON = {
     "build": '<path d="M7 7h15v15H7zM26 7h15v15H26zM7 26h15v15H7z"/><path d="M33.5 27v13M27 33.5h13"/>',
     "feature": '<path d="M24 6l5 11 12 1.5-9 8.5 2.5 12L24 33l-10.5 6 2.5-12-9-8.5L19 17z"/>',
     "about": '<circle cx="24" cy="24" r="17"/><path d="M24 22v11M24 15v.5"/>',
+    "archive": '<path d="M7 14h34v26H7zM16 14l3-6h10l3 6"/><circle cx="24" cy="27" r="7"/>',
     "interior": '<path d="M16 30h16l-2 12H18zM24 30V18M24 20c-6-2-9-7-8-12 5 1 8 5 8 12zM24 22c5-3 10-3 12 1-4 3-8 3-12-1z"/>',
 }
 
@@ -423,7 +424,8 @@ def menu_list() -> str:
     """スマホのメニュー: 1行に1つ、アイコン・名前・説明(2026-11-14 本人「横1列にして、アイコンと説明文を」)"""
     row = lambda href, ic, name, sub: (f'<a href="{href}">{icon(ic)}<span><b>{e(name)}</b><small>{e(sub)}</small></span></a>')
     cats = "".join(row(f'/c/{c["slug"]}/', c["slug"], c["name"], c["sub"]) for c in CATS)
-    tools = (row("/features/", "feature", "特集", "選んで比べたまとめ")
+    tools = (row("/archive/", "archive", "SHIRO ARCHIVE", "みんなの白デスク・机を載せる")
+             + row("/features/", "feature", "特集", "選んで比べたまとめ")
              + row("/tools/desk-size/", "ruler", "机の横幅を図で確かめる", "収まるかをcmで")
              + row("/tools/my-desk/", "build", "デスクを組んでみる", "選んで合計金額まで")
              + row("/about/", "about", "このサイトについて", "載せ方と確かめ方"))
@@ -499,7 +501,7 @@ def page(*, title: str, desc: str, path: str, body: str, current: str = "", imag
 <footer>
   <div class="wrap">
     <a class="chara-foot" href="#" title="いちばん上へ" aria-label="ページのいちばん上へ戻る"><img src="/assets/shirone/back.png" alt="" width="35" height="66" loading="lazy"></a>
-    <span>© {years} {e(SITE['title'])} ・ <a href="/features/">特集</a> ・ <a href="/tools/desk-size/">机の横幅を図で確かめる</a> ・ <a href="/tools/my-desk/">デスクを組んでみる</a> ・ <a href="/about/">このサイトについて</a> ・ <a href="/media/">メーカー・広報の方へ</a> ・ <a href="https://x.com/{e(SITE['x_account'])}">X @{e(SITE['x_account'])}</a></span>
+    <span>© {years} {e(SITE['title'])} ・ <a href="/archive/">SHIRO ARCHIVE</a> ・ <a href="/features/">特集</a> ・ <a href="/tools/desk-size/">机の横幅を図で確かめる</a> ・ <a href="/tools/my-desk/">デスクを組んでみる</a> ・ <a href="/about/">このサイトについて</a> ・ <a href="/media/">メーカー・広報の方へ</a> ・ <a href="https://x.com/{e(SITE['x_account'])}">X @{e(SITE['x_account'])}</a></span>
     <span>{ad_note}</span>
   </div>
 </footer>
@@ -1778,8 +1780,10 @@ def main() -> None:
     write("404.html", page(title="ページが見つかりません", desc="", path="/404.html",
                            body='<main class="article"><div class="wrap"><h1>ページが見つかりません</h1>'
                                 '<p><a href="/">トップへ戻る</a></p></div></main>'))
+    import shiro  # 読者の机(SHIRO ARCHIVE。2026-12-12〜)
+    shiro_urls = shiro.build(sys.modules[__name__], posts)
     base = SITE["base_url"].rstrip("/")
-    urls = ["/", "/features/", "/about/", "/media/", "/tools/desk-size/", "/tools/my-desk/"] + [f"/c/{c['slug']}/" for c in CATS] + [p["url"] for p in posts] + [page_url(n) for n in range(2, len(split_pages(posts)) + 1)]
+    urls = shiro_urls + ["/", "/features/", "/about/", "/media/", "/tools/desk-size/", "/tools/my-desk/"] + [f"/c/{c['slug']}/" for c in CATS] + [p["url"] for p in posts] + [page_url(n) for n in range(2, len(split_pages(posts)) + 1)]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"<url><loc>{base}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n")
