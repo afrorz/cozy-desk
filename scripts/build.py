@@ -784,7 +784,7 @@ def build_features(posts: list[dict]) -> str:
     history.replaceState(null, '', b.dataset.k === 'all' ? location.pathname : '?c=' + b.dataset.k);
   }}));
   const q = new URLSearchParams(location.search).get('c');
-  if (q && f.querySelector('button[data-k="' + q + '"]')) pick(q);
+  if ([...f.querySelectorAll('button')].some(b => b.dataset.k === q)) pick(q);
 }})();
 </script>"""
     return page(title="特集", desc="白デスク・淡色デスクに合う、白と淡い色のガジェットを種類ごとに集めて比べた特集の一覧。",
@@ -1734,6 +1734,7 @@ render();
       <span class="eyebrow">٭ 組んでみる</span>
       <h1>白デスク環境を組んでみる</h1>
       <p>このサイトに載っている物から、気になる物を選んでください。選んだ物が1枚に並び、合計の値段と、買えるお店が出ます。組んだデスクは、アドレスをそのまま X に貼れます。</p>
+      {'<span class="pr">お店のボタンはアフィリエイト広告(紹介リンク)です</span>' if HAS_AFF else ''}
     </div>
     <div class="mydesk">
       <div class="picker">
