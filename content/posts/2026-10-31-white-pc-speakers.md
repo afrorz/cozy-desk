@@ -1,5 +1,5 @@
 ---
-title: "モニターの横がすっきり見える、白いPCスピーカー8選"
+title: "白いPCスピーカー8選｜モニターの横がすっきり見える"
 date: 2026-10-31
 category: speaker
 kind: buy
