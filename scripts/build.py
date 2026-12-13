@@ -689,7 +689,7 @@ def roundup_card(p: dict) -> str:
                   'loading="lazy" referrerpolicy="no-referrer"></li>')
     if n > len(show):
         tiles += f'<li class="more">ほか<br><b>{n - len(show)}</b>点</li>'
-    return (f'<a class="pcard roundup" href="{p["url"]}" data-f-kind="{p["kind"]}">'
+    return (f'<a class="pcard roundup" href="{p["url"]}" data-f-kind="{p["kind"]}" data-f-cat="{p["category"]}">'
             f'<div class="mat"><ul>{tiles}</ul></div>'
             f'<div class="body"><span class="badge">{kind_label(p)}</span><h3>{e(p["title"])}</h3>'
             f'<span class="jpnote">{e(p["summary"])}</span></div></a>')
@@ -748,6 +748,12 @@ def feature_section(posts: list[dict]) -> str:
 def build_features(posts: list[dict]) -> str:
     """特集(まとめ記事)の一覧ページ /features/。新しい順に、記事ページと同じ横長のまとめカードで並べる"""
     rs = roundups(posts)
+    # 種類ごとの絞り込み。特集がある種類だけ、サイトの種類の順に本数つきで並べる
+    n_cat = {c["slug"]: sum(p["category"] == c["slug"] for p in rs) for c in CATS}
+    chips = ('<div class="filters" role="group" aria-label="種類で絞る" data-for="feat">'
+             f'<button class="on" data-k="all">すべて<small>{len(rs)}</small></button>'
+             + "".join(f'<button data-k="{c["slug"]}">{e(c["name"])}<small>{n_cat[c["slug"]]}</small></button>'
+                       for c in CATS if n_cat[c["slug"]]) + "</div>")
     body = f"""<main class="sec">
   <div class="wrap">
     <div class="crumb"><a href="/">トップ</a> / 特集</div>
@@ -758,11 +764,29 @@ def build_features(posts: list[dict]) -> str:
         <p>種類ごとに、白と淡い色の物を集めて比べた記事です。値段と色の名前、日本で買えるお店を確かめて載せています。いまは{len(rs)}本あります。</p>
       </div>
     </div>
-    <div class="grid3">
+    {chips}
+    <div class="grid3" data-list="feat">
 {chr(10).join(pcard(p) for p in rs)}
     </div>
   </div>
-</main>"""
+</main>
+<script>
+// 種類のボタンで特集を絞る。?c=keyboard のように住所で開いても絞った状態になる(12/13 本人「ガジェットの種類ごとに表示できるように」)
+(() => {{
+  const f = document.querySelector('.filters[data-for="feat"]');
+  if (!f) return;
+  const pick = k => {{
+    f.querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.k === k));
+    document.querySelectorAll('[data-list="feat"] .pcard').forEach(c => c.hidden = k !== 'all' && c.dataset.fCat !== k);
+  }};
+  f.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {{
+    pick(b.dataset.k);
+    history.replaceState(null, '', b.dataset.k === 'all' ? location.pathname : '?c=' + b.dataset.k);
+  }}));
+  const q = new URLSearchParams(location.search).get('c');
+  if (q && f.querySelector('button[data-k="' + q + '"]')) pick(q);
+}})();
+</script>"""
     return page(title="特集", desc="白デスク・淡色デスクに合う、白と淡い色のガジェットを種類ごとに集めて比べた特集の一覧。",
                 path="/features/", body=body)
 

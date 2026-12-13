@@ -1136,3 +1136,5 @@ footer .wrap { position: relative; }
   .sa-logo { flex-wrap: wrap; row-gap: 0; }
   .sa-board .tag .note { max-width: 34vw; overflow: hidden; text-overflow: ellipsis; }
 }
+/* 特集ページの種類のボタン: 本数を小さく添える(2026-12-13) */
+.filters[data-for="feat"] button small { margin-left: 5px; font-size: 11px; opacity: .6; }
