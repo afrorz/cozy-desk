@@ -1784,8 +1784,10 @@ def main() -> None:
     shiro_urls = shiro.build(sys.modules[__name__], posts)
     base = SITE["base_url"].rstrip("/")
     urls = shiro_urls + ["/", "/features/", "/about/", "/media/", "/tools/desk-size/", "/tools/my-desk/"] + [f"/c/{c['slug']}/" for c in CATS] + [p["url"] for p in posts] + [page_url(n) for n in range(2, len(split_pages(posts)) + 1)]
+    # 記事は最後に直した日を添えて、新作・直した記事を Google に早く読みに来てもらう(2026-12-13)
+    mod = {p["url"]: f"<lastmod>{(p.get('updated') or p['date']).isoformat()}</lastmod>" for p in posts}
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-          + "".join(f"<url><loc>{base}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+          + "".join(f"<url><loc>{base}{u}</loc>{mod.get(u, '')}</url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n")
     write("CNAME", base.split("://", 1)[1] + "\n")
     print(f"記事 {len(posts)} 本・種類 {len(CATS)} ・ public/ に書き出した")
