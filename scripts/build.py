@@ -726,7 +726,7 @@ def feature_pics(p: dict, k: int = 4) -> str:
 def feature_section(posts: list[dict]) -> str:
     """TOP の「特集」。まとめ記事へ送る(2026-11-22 本人「TOPページに特集記事へ誘導するパーツをつくって」)。
     置き場所は新着の下、形は横2列の横長カード(11/22 本人「特集は新着の下で。レイアウトは横2列の横長で」)。
-    新しい順に6本(2列×3段)。下に特集の一覧へのリンク"""
+    新しい順に8本(2列×4段。12/13 本人「6つから8つに」)。下に特集の一覧へのリンク"""
     rs = roundups(posts)
     if not rs:
         return ""
@@ -734,7 +734,7 @@ def feature_section(posts: list[dict]) -> str:
         f'<a class="ft-card" href="{p["url"]}">{feature_pics(p)}<span class="ft-txt">'
         f'<small>{e(CAT[p["category"]]["name"])} ・ {len(p["products"])}点</small><b>{e(p["title"])}</b>'
         f'<span class="ft-go">見る</span></span></a>'
-        for p in rs[:6])
+        for p in rs[:8])
     return f"""  <section class="sec feat-sec" aria-labelledby="h-feat">
     <div class="wrap">
       <div class="sec-h"><h2 id="h-feat">特集</h2><small>種類ごとに、白と淡い色の物を選んで比べています</small></div>
