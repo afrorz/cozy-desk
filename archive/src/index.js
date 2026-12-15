@@ -81,6 +81,15 @@ async function route(req, env) {
   if (p === "/public/changed" && m === "GET") return json({ changed: await getMeta(env, "changed") });
   if (p === "/admin/desks" && m === "GET") return adminList(req, env, url.searchParams.get("status") || "pending");
   if ((r = p.match(/^\/admin\/desks\/([a-z0-9]{10})\/(approve|reject|pending)$/)) && m === "POST") return adminSet(req, env, r[1], r[2]);
+  // 反応とひとこと(2026-12-15 本人「この形で作って」)
+  if (p === "/public/stats" && m === "GET") return publicStats(env);
+  if ((r = p.match(/^\/public\/social\/([a-z0-9]{10})$/)) && m === "GET") return social(req, env, r[1], url.searchParams.get("v"));
+  if ((r = p.match(/^\/public\/react\/([a-z0-9]{10})$/)) && m === "POST") return react(req, env, r[1]);
+  if ((r = p.match(/^\/public\/report\/([a-z0-9]{12})$/)) && m === "POST") return report(req, env, r[1]);
+  if ((r = p.match(/^\/comments\/([a-z0-9]{10})$/)) && m === "POST") return addComment(req, env, r[1]);
+  if ((r = p.match(/^\/comments\/([a-z0-9]{12})$/)) && m === "DELETE") return deleteComment(req, env, r[1]);
+  if (p === "/admin/comments" && m === "GET") return adminComments(req, env, url.searchParams.get("f") || "reported");
+  if ((r = p.match(/^\/admin\/comments\/([a-z0-9]{12})\/(hide|show)$/)) && m === "POST") return adminComment(req, env, r[1], r[2]);
   if ((r = p.match(/^\/img\/(.+)$/)) && m === "GET" && env.DEV_LOGIN === "1") return devImage(env, r[1]);
   throw new HttpError(404, "見つかりません");
 }
@@ -256,6 +265,7 @@ async function createDesk(req, env) {
   const tones = (Array.isArray(data.tones) ? data.tones : []).filter((t) => TONES.includes(t)).slice(0, 4);
   const comment = String(data.comment || "").replace(/[\u0000-\u0008\u000b-\u001f<>]/g, "").trim().slice(0, 300);
   const sample = admin && data.sample === true ? 1 : 0;
+  const theme = /^\d{4}-\d{2}$/.test(data.theme || "") ? data.theme : "";
 
   const id = randomId(10);
   const imgKey = `d/${id}/full.jpg`, cardKey = `d/${id}/card.jpg`;
@@ -268,6 +278,7 @@ async function createDesk(req, env) {
       .bind(id, u.id, status, sample, comment, JSON.stringify(tones), imgKey, cardKey, w, h, now, admin ? now : null),
     ...pins.map((p) => env.DB.prepare("INSERT INTO pins (desk_id, n, x, y, name, item, url) VALUES (?,?,?,?,?,?,?)")
       .bind(id, p.n, p.x, p.y, p.name, p.item, p.url)),
+    ...(theme ? [env.DB.prepare("INSERT INTO desk_theme (desk_id, theme) VALUES (?, ?)").bind(id, theme)] : []),
   ];
   await env.DB.batch(stmts);
   if (admin) await touch(env);
@@ -276,14 +287,14 @@ async function createDesk(req, env) {
 
 async function deskRows(env, where, binds) {
   const desks = (await env.DB.prepare(
-    `SELECT d.*, u.nickname FROM desks d JOIN users u ON u.id = d.user_id WHERE ${where} ORDER BY COALESCE(d.published_at, d.created_at) DESC LIMIT 500`)
+    `SELECT d.*, u.nickname, COALESCE(t.theme, '') AS theme FROM desks d JOIN users u ON u.id = d.user_id LEFT JOIN desk_theme t ON t.desk_id = d.id WHERE ${where} ORDER BY COALESCE(d.published_at, d.created_at) DESC LIMIT 500`)
     .bind(...binds).all()).results;
   if (!desks.length) return [];
   const pins = (await env.DB.prepare(
     `SELECT * FROM pins WHERE desk_id IN (${desks.map(() => "?").join(",")}) ORDER BY desk_id, n`).bind(...desks.map((d) => d.id)).all()).results;
   return desks.map((d) => ({
     id: d.id, status: d.status, sample: !!d.sample, nickname: d.nickname, comment: d.comment, tones: JSON.parse(d.tones),
-    img: imgUrl(env, d.img), card: imgUrl(env, d.card), w: d.w, h: d.h, note: d.note,
+    img: imgUrl(env, d.img), card: imgUrl(env, d.card), w: d.w, h: d.h, note: d.note, theme: d.theme,
     created_at: d.created_at, published_at: d.published_at,
     pins: pins.filter((p) => p.desk_id === d.id).map(({ x, y, name, item, url }) => ({ x, y, name, item, url })),
   }));
@@ -303,6 +314,10 @@ async function deleteDesk(req, env, id) {
   await env.DB.batch([
     env.DB.prepare("DELETE FROM pins WHERE desk_id = ?").bind(id),
     env.DB.prepare("DELETE FROM desks WHERE id = ?").bind(id),
+    env.DB.prepare("DELETE FROM desk_theme WHERE desk_id = ?").bind(id),
+    env.DB.prepare("DELETE FROM reactions WHERE desk_id = ?").bind(id),
+    env.DB.prepare("DELETE FROM reports WHERE comment_id IN (SELECT id FROM comments WHERE desk_id = ?)").bind(id),
+    env.DB.prepare("DELETE FROM comments WHERE desk_id = ?").bind(id),
   ]);
   await env.IMG.delete([d.img, d.card]);
   if (d.status === "public") await touch(env);
@@ -340,6 +355,156 @@ async function adminSet(req, env, id, action) {
   if (!r.meta.changes) throw new HttpError(404, "見つかりません");
   await touch(env);
   return json({ ok: true, status });
+}
+
+// ── 反応とひとこと(2026-12-15) ───────────────────────────────
+//
+// 反応(好き・まねしたい・物が知りたい)はログインなしで押せる。押した人は、画面が localStorage に持つ
+// ランダムな番号(visitor)の SHA-256 で数える(無いときだけログイン中の人)。同じ人の2回目は取り消し。
+// ひとことは Google でログインして表示する名前を決めた人だけが書ける。すぐに出る。
+// 消せるのは、書いた人・机を載せた人・管理する人。「知らせる」が3人になったら自動で隠し、承認画面に出す。
+
+const KINDS = ["heart", "mimic", "ask"];
+const COMMENT_MAX = 140;
+const COMMENTS_PER_DAY = 20;
+const REACTS_PER_HOUR = 120;
+const HIDE_AT_REPORTS = 3;
+
+const cleanVisitor = (v) => (/^[a-z0-9]{20,40}$/.test(String(v || "")) ? String(v) : "");
+
+// 同じ端末なら、ログインの前とあとで同じ人として数える(ログインしたら押した印が消える、を防ぐ)
+async function voterKey(req, env, visitor) {
+  const v = cleanVisitor(visitor);
+  if (v) return "v:" + (await sha256(v));
+  const u = await currentUser(req, env, false);
+  return u ? u.id : "";
+}
+
+async function ipKey(req) {
+  return sha256("ip:" + (req.headers.get("cf-connecting-ip") || ""));
+}
+
+async function publicDesk(env, id) {
+  const d = await env.DB.prepare("SELECT id, user_id FROM desks WHERE id = ? AND status = 'public'").bind(id).first();
+  if (!d) throw new HttpError(404, "見つかりません");
+  return d;
+}
+
+async function counts(env, id) {
+  const rows = (await env.DB.prepare("SELECT kind, COUNT(*) AS n FROM reactions WHERE desk_id = ? GROUP BY kind").bind(id).all()).results;
+  const c = Object.fromEntries(KINDS.map((k) => [k, 0]));
+  for (const r of rows) c[r.kind] = r.n;
+  return c;
+}
+
+async function social(req, env, id, visitor) {
+  const d = await publicDesk(env, id);
+  const u = await currentUser(req, env, false);
+  const voter = await voterKey(req, env, visitor);
+  const mine = voter ? (await env.DB.prepare("SELECT kind FROM reactions WHERE desk_id = ? AND voter = ?").bind(id, voter).all()).results.map((r) => r.kind) : [];
+  const rows = (await env.DB.prepare(
+    "SELECT c.id, c.user_id, c.body, c.created_at, u.nickname FROM comments c JOIN users u ON u.id = c.user_id WHERE c.desk_id = ? AND c.hidden = 0 ORDER BY c.created_at LIMIT 300")
+    .bind(id).all()).results;
+  const mod = !!u && (u.id === d.user_id || isAdmin(env, u));
+  const comments = rows.map((c) => ({
+    id: c.id, nickname: c.nickname, body: c.body, created_at: c.created_at,
+    owner: c.user_id === d.user_id, mine: !!u && c.user_id === u.id, can_delete: !!u && (c.user_id === u.id || mod),
+  }));
+  return json({ counts: await counts(env, id), mine, comments, me: u ? { nickname: u.nickname } : null });
+}
+
+async function react(req, env, id) {
+  await publicDesk(env, id);
+  const body = await req.json().catch(() => ({}));
+  if (!KINDS.includes(body.kind)) throw new HttpError(400, "反応の種類が違います");
+  const voter = await voterKey(req, env, body.visitor);
+  if (!voter) throw new HttpError(400, "ページを読み込み直してください");
+  const now = Math.floor(Date.now() / 1000);
+  const ip = await ipKey(req);
+  const had = await env.DB.prepare("SELECT 1 FROM reactions WHERE desk_id = ? AND kind = ? AND voter = ?").bind(id, body.kind, voter).first();
+  if (had) {
+    await env.DB.prepare("DELETE FROM reactions WHERE desk_id = ? AND kind = ? AND voter = ?").bind(id, body.kind, voter).run();
+  } else {
+    const c = await env.DB.prepare("SELECT COUNT(*) AS n FROM reactions WHERE ip = ? AND created_at > ?").bind(ip, now - 3600).first();
+    if (c.n >= REACTS_PER_HOUR) throw new HttpError(429, "少し時間をおいてから押してください");
+    await env.DB.prepare("INSERT INTO reactions (desk_id, kind, voter, ip, created_at) VALUES (?, ?, ?, ?, ?)").bind(id, body.kind, voter, ip, now).run();
+  }
+  const mine = (await env.DB.prepare("SELECT kind FROM reactions WHERE desk_id = ? AND voter = ?").bind(id, voter).all()).results.map((r) => r.kind);
+  return json({ counts: await counts(env, id), mine });
+}
+
+async function addComment(req, env, id) {
+  const u = await currentUser(req, env);
+  if (!u.nickname) throw new HttpError(400, "先に表示する名前を決めてください");
+  await publicDesk(env, id);
+  const { body } = await req.json().catch(() => ({}));
+  const text = String(body || "").replace(/[\u0000-\u0008\u000b-\u001f<>]/g, "").replace(/\n{3,}/g, "\n\n").trim();
+  if (!text) throw new HttpError(400, "ひとことを入れてください");
+  if ([...text].length > COMMENT_MAX) throw new HttpError(400, `ひとことは${COMMENT_MAX}字までです`);
+  const now = Math.floor(Date.now() / 1000);
+  if (!isAdmin(env, u)) {
+    const c = await env.DB.prepare("SELECT COUNT(*) AS n FROM comments WHERE user_id = ? AND created_at > ?").bind(u.id, now - DAY).first();
+    if (c.n >= COMMENTS_PER_DAY) throw new HttpError(429, `ひとことは1日${COMMENTS_PER_DAY}件までです`);
+  }
+  const cid = randomId(12);
+  await env.DB.prepare("INSERT INTO comments (id, desk_id, user_id, body, created_at) VALUES (?, ?, ?, ?, ?)").bind(cid, id, u.id, text, now).run();
+  return json({ id: cid });
+}
+
+async function deleteComment(req, env, cid) {
+  const u = await currentUser(req, env);
+  const c = await env.DB.prepare("SELECT c.*, d.user_id AS desk_user FROM comments c JOIN desks d ON d.id = c.desk_id WHERE c.id = ?").bind(cid).first();
+  if (!c || !(c.user_id === u.id || c.desk_user === u.id || isAdmin(env, u))) throw new HttpError(404, "見つかりません");
+  await env.DB.batch([
+    env.DB.prepare("DELETE FROM reports WHERE comment_id = ?").bind(cid),
+    env.DB.prepare("DELETE FROM comments WHERE id = ?").bind(cid),
+  ]);
+  return json({ ok: true });
+}
+
+async function report(req, env, cid) {
+  const body = await req.json().catch(() => ({}));
+  const voter = await voterKey(req, env, body.visitor);
+  if (!voter) throw new HttpError(400, "ページを読み込み直してください");
+  const c = await env.DB.prepare("SELECT id FROM comments WHERE id = ?").bind(cid).first();
+  if (!c) throw new HttpError(404, "見つかりません");
+  await env.DB.prepare("INSERT OR IGNORE INTO reports (comment_id, reporter, created_at) VALUES (?, ?, ?)").bind(cid, voter, Math.floor(Date.now() / 1000)).run();
+  await env.DB.prepare(
+    "UPDATE comments SET reports = (SELECT COUNT(*) FROM reports WHERE comment_id = ?), hidden = CASE WHEN hidden = 2 THEN 2 WHEN (SELECT COUNT(*) FROM reports WHERE comment_id = ?) >= ? THEN 1 ELSE hidden END WHERE id = ?")
+    .bind(cid, cid, HIDE_AT_REPORTS, cid).run();
+  return json({ ok: true });
+}
+
+// 一覧ページが読む: 机ごとの ♡ の数(全部と、この7日)と、ひとことの数
+async function publicStats(env) {
+  const since = Math.floor(Date.now() / 1000) - 7 * DAY;
+  const r = (await env.DB.prepare(
+    "SELECT desk_id, COUNT(*) AS heart, SUM(CASE WHEN created_at > ? THEN 1 ELSE 0 END) AS week FROM reactions WHERE kind = 'heart' GROUP BY desk_id").bind(since).all()).results;
+  const c = (await env.DB.prepare("SELECT desk_id, COUNT(*) AS n FROM comments WHERE hidden = 0 GROUP BY desk_id").all()).results;
+  const out = {};
+  for (const x of r) out[x.desk_id] = { heart: x.heart, week: x.week || 0, comments: 0 };
+  for (const x of c) (out[x.desk_id] ||= { heart: 0, week: 0, comments: 0 }).comments = x.n;
+  return new Response(JSON.stringify({ desks: out }), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=60" } });
+}
+
+// 承認画面: 知らされたひとこと(f=reported)と、新しいひとこと(f=recent)
+async function adminComments(req, env, f) {
+  await requireAdmin(req, env);
+  const where = f === "recent" ? "1 = 1" : "c.reports > 0 OR c.hidden > 0";
+  const rows = (await env.DB.prepare(
+    `SELECT c.id, c.desk_id, c.body, c.created_at, c.reports, c.hidden, u.nickname, u.email FROM comments c JOIN users u ON u.id = c.user_id WHERE ${where} ORDER BY c.created_at DESC LIMIT 200`)
+    .all()).results;
+  return json({ comments: rows });
+}
+
+// hide: 管理する人が隠す(hidden = 2。知らせが減っても戻らない) / show: 出す(知らせも消す)
+async function adminComment(req, env, cid, action) {
+  await requireAdmin(req, env);
+  const stmts = action === "hide"
+    ? [env.DB.prepare("UPDATE comments SET hidden = 2 WHERE id = ?").bind(cid)]
+    : [env.DB.prepare("DELETE FROM reports WHERE comment_id = ?").bind(cid), env.DB.prepare("UPDATE comments SET hidden = 0, reports = 0 WHERE id = ?").bind(cid)];
+  await env.DB.batch(stmts);
+  return json({ ok: true });
 }
 
 // ── そのほか ───────────────────────────────────────────────

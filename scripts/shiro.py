@@ -23,6 +23,7 @@ import os
 import sys
 import time
 import urllib.request
+from datetime import datetime, timedelta, timezone
 
 TONES = ["真っ白", "ピンク", "ラベンダー", "水色", "ミント", "木と白", "ベージュ", "ゲーミング", "小さな机"]
 NAME = "SHIRO ARCHIVE"
@@ -71,6 +72,16 @@ def _items(b, posts) -> dict[str, dict]:
     return rows
 
 
+def api_url(b) -> str:
+    return (os.environ.get("SHIRO_API") or b.SITE.get("archive_api") or "").rstrip("/")
+
+
+def current_theme(b) -> dict | None:
+    """いまの月のお題(config/site.yaml の archive_themes)。2026-12-15 本人と決定"""
+    month = datetime.now(timezone(timedelta(hours=9))).strftime("%Y-%m")
+    return next((t for t in b.SITE.get("archive_themes") or [] if str(t.get("month")) == month), None)
+
+
 def head(b, sub: str = "") -> str:
     e = b.e
     return (f'<div class="sa-head"><a class="sa-logo" href="/archive/"><b>{NAME}</b><span>{SUB}</span></a>'
@@ -83,9 +94,9 @@ def card(b, d: dict) -> str:
     e = b.e
     ratio = f'{d["w"]}/{d["h"]}'
     badge = '<span class="sa-sample">見本</span>' if d.get("sample") else ""
-    return (f'<a class="sa-card" href="/archive/d/{e(d["id"])}/" data-tones="{e(",".join(d.get("tones") or []))}">'
+    return (f'<a class="sa-card" href="/archive/d/{e(d["id"])}/" data-id="{e(d["id"])}" data-theme="{e(d.get("theme") or "")}" data-tones="{e(",".join(d.get("tones") or []))}">'
             f'<span class="sa-img" style="aspect-ratio:{ratio}"><img src="{e(d["card"])}" alt="{e(d["nickname"])}さんの机" loading="lazy" width="{d["w"]}" height="{d["h"]}"></span>{badge}'
-            f'<span class="sa-meta"><span class="who"><i></i>{e(d["nickname"])}</span><span class="cnt">{len(d["pins"])}アイテム</span></span></a>')
+            f'<span class="sa-meta"><span class="who"><i></i>{e(d["nickname"])}</span><span class="cnt">{len(d["pins"])}アイテム</span><span class="sa-hearts" hidden></span></span></a>')
 
 
 def build_index(b, desks: list[dict]) -> str:
@@ -97,26 +108,23 @@ def build_index(b, desks: list[dict]) -> str:
         grid = ('<div class="sa-empty"><img src="/assets/shirone/front.png" alt="" width="40" height="77">'
                 '<p>まだ机がありません。いちばん最初の机を載せませんか？</p>'
                 '<a class="btn buy" href="/archive/post/">机を載せる</a></div>')
+    th = current_theme(b)
+    cfg = {"api": api_url(b), "theme": th["month"] if th else ""}
+    odai = (f'<div class="sa-odai"><img src="/assets/shirone/front.png" alt="" width="27" height="52"><div>'
+            f'<span class="lb">{int(th["month"][5:])}月のお題</span><h2>{e(th["title"])}</h2><p>{e(th["text"])}</p></div>'
+            f'<a href="/archive/post/?theme={e(th["month"])}">＋ お題で載せる</a></div>') if th else ""
+    theme_btn = '<button type="button" data-s="theme">お題の机</button>' if th else ""
     body = f"""<main class="sa wrap">
 {head(b)}
 <h1 class="sa-h1">{SUB}</h1>
 <p class="sa-lead">{LEAD}</p>
+{odai}
 <div class="sa-chips" role="group" aria-label="色や机の感じで絞る">{chips}</div>
-<div class="sa-grid">{grid}</div>
+<div class="sa-sort" role="group" aria-label="並べ方"><button type="button" class="on" data-s="new">新しい順</button><button type="button" data-s="popular">今週の人気</button>{theme_btn}</div>
+<div class="sa-grid" id="sa-list" data-cfg="{e(json.dumps(cfg, ensure_ascii=False))}">{grid}</div>
 <p class="sa-none" hidden>この札の机は、まだありません。</p>
 </main>
-<script>
-(() => {{  // 色の札で絞る
-  const bs = [...document.querySelectorAll('.sa-chips button')], cs = [...document.querySelectorAll('.sa-card')];
-  const none = document.querySelector('.sa-none');
-  bs.forEach(btn => btn.addEventListener('click', () => {{
-    bs.forEach(x => x.classList.toggle('on', x === btn));
-    const t = btn.dataset.t; let n = 0;
-    cs.forEach(c => {{ const ok = !t || c.dataset.tones.split(',').includes(t); c.hidden = !ok; n += ok; }});
-    none.hidden = n > 0 || !cs.length;
-  }}));
-}})();
-</script>"""
+<script src="/assets/archive-social.js?v={b.CSS_VER}"></script>"""
     return b.page(title=f"{NAME}（{SUB}）", desc=LEAD, path="/archive/", body=body, current="archive")
 
 
@@ -165,18 +173,37 @@ def build_desk(b, d: dict, desks: list[dict], items: dict[str, dict]) -> str:
     others = [x for x in desks if x["id"] != d["id"]][:4]
     more = (f'<section class="sa-more"><h2>ほかの机</h2><div class="sa-grid four">{"".join(card(b, x) for x in others)}</div>'
             f'<p><a class="btn" href="/archive/">{SUB}をもっと見る</a></p></section>') if others else ""
+    cfg = {"api": api_url(b), "clientId": b.SITE.get("google_client_id") or "", "id": d["id"]}
+    social = f"""<section class="sa-cm" id="sa-social" data-cfg="{e(json.dumps(cfg))}" hidden>
+  <h2>この机へのひとこと<span class="sa-cm-n">0</span></h2>
+  <ul class="sa-cm-list"></ul>
+  <div class="sa-cm-form">
+    <div data-show="out"><p class="sa-help">ひとことを書くには、Google でログインします。メールアドレスは画面に出しません。</p><div class="sa-gbtn"></div>
+      <form class="sa-devlogin" hidden><input type="email" name="email" placeholder="(手元の確かめ用)メール" required><button class="btn">ログイン</button></form></div>
+    <form class="sa-cm-nick" data-show="nick" hidden><p class="sa-help">ひとことの横に出る名前を決めてください(20文字まで。あとから変えられます)。</p>
+      <input name="nickname" maxlength="20" required placeholder="例: mio"><button class="btn buy">決める</button></form>
+    <div data-show="in" hidden><textarea class="sa-cm-text" rows="3" placeholder="この机へのひとこと(140字まで)"></textarea>
+      <div class="sa-cm-row"><small><span class="sa-cm-me"></span> ・ 残り <span class="sa-cm-left">140</span> 字<br>載せた人は、自分の机のひとことを消せます。気になるひとことは「知らせる」から。</small>
+        <button type="button" class="btn buy sa-cm-send">書く</button></div><p class="sa-cm-msg" role="status"></p></div>
+  </div>
+</section>"""
     body = f"""<main class="sa wrap">
 {head(b)}
 <section class="sa-detail">
   <div>
     <figure class="board sa-board"><img src="{e(d["img"])}" alt="{e(d["nickname"])}さんの机" width="{d["w"]}" height="{d["h"]}" style="aspect-ratio:{d["w"]}/{d["h"]}">{tags}</figure>
     <div class="sa-by"><i></i><b>{e(d["nickname"])}</b><span class="sa-tones">{tones}</span></div>
-    {comment}{sample}
+    {comment}
+    <div class="sa-rx" role="group" aria-label="この机への反応" hidden><button type="button" data-k="heart">♡ 好き <b>0</b></button><button type="button" data-k="mimic">✦ まねしたい <b>0</b></button><button type="button" data-k="ask">⌕ 物が知りたい <b>0</b></button></div>
+    {sample}
   </div>
   <aside class="sa-side"><h2>この机の物 <span>{len(d["pins"])}</span></h2><ul class="items sa-items">{lis}</ul>{pr_note}</aside>
 </section>
+{social}
 {more}
-</main>"""
+</main>
+{'<script src="https://accounts.google.com/gsi/client" async></script>' if cfg["clientId"] else ""}
+<script src="/assets/archive-social.js?v={b.CSS_VER}"></script>"""
     title = f"{d['nickname']}さんの机｜{NAME}"
     desc = (d.get("comment") or LEAD)[:110]
     return b.page(title=title, desc=desc, path=f"/archive/d/{d['id']}/", body=body, image=d["img"], current="archive", pr=pr)
@@ -228,6 +255,7 @@ POST_INNER = """
     <div class="sa-chips sa-tonepick"></div>
     <h2>ひとこと</h2>
     <textarea class="sa-comment" maxlength="300" rows="3" placeholder="こだわった所など（300文字まで）。メーカーやお店から提供された物があれば、そのことも書いてください"></textarea>
+    {THEME_BOX}
     <label class="sa-check sa-samplebox" hidden><input type="checkbox" class="sa-sample-in"> 見本として載せる（管理する人だけ）</label>
     <div class="notice">札の物には、Cozy Desk がお店へのボタン（楽天・Amazon・Yahoo!）を付けます。ボタンは Cozy Desk の紹介リンクで、ページには「PR」と出します。
       URL を入れた物は、そのリンクを「投稿者のリンク」として出し、Cozy Desk のボタンは付けません。</div>
@@ -245,7 +273,7 @@ ADMIN_INNER = """
 <section class="sa-login" data-show="out"><div class="sa-gbtn"></div>
   <form class="sa-devlogin" hidden><input type="email" name="email" placeholder="(手元の確かめ用)メール" required><button class="btn">ログイン</button></form></section>
 <section data-show="in" hidden>
-  <div class="sa-chips sa-tabs"><button type="button" class="on" data-s="pending">承認待ち</button><button type="button" data-s="public">公開中</button><button type="button" data-s="rejected">見送り</button></div>
+  <div class="sa-chips sa-tabs"><button type="button" class="on" data-s="pending">承認待ち</button><button type="button" data-s="public">公開中</button><button type="button" data-s="rejected">見送り</button><button type="button" data-s="reported">知らされたひとこと</button><button type="button" data-s="recent">新しいひとこと</button></div>
   <p class="sa-msg" role="status"></p>
   <div class="sa-adminlist"></div>
 </section>
@@ -277,14 +305,28 @@ def build_rules(b) -> str:
 <li>自分の机は、<a href="/archive/post/">机を載せる</a>のページの「あなたの机」から、いつでも消せます。</li>
 <li>写真の権利は、載せた人のままです。Cozy Desk は、このサイトで見せるためだけに使います。SNS で紹介したいときは、先にメールでお聞きします。</li>
 </ul>
+<h2 id="comments">反応とひとこと</h2>
+<ul>
+<li>机のページの「好き」「まねしたい」「物が知りたい」は、ログインしなくても押せます。もう一度押すと取り消せます。</li>
+<li>ひとことを書くには、Google でログインして表示する名前を決めます。ひとことには、その名前が出ます。</li>
+<li>人を傷つける言葉、宣伝、ほかのサイトへの誘い、個人の情報は書かないでください。</li>
+<li>机を載せた人は、自分の机に付いたひとことを消せます。書いた人も、自分のひとことを消せます。</li>
+<li>「知らせる」が3人になったひとことは、Cozy Desk が見るまで隠します。決まりに合わないひとことは、Cozy Desk が消すことがあります。</li>
+</ul>
+<h2 id="theme">月のお題</h2>
+<ul>
+<li>毎月のお題に合わせて机を載せられます。載せるときに「お題で載せる」を選んだ机は、月末にシロネが選んで、Cozy Desk の X で紹介することがあります。紹介するときは、写真と表示する名前を出します。</li>
+<li>お題を選ばなかった机を SNS で紹介したいときは、これまでどおり先にお聞きします。</li>
+</ul>
 <h2 id="privacy">預かる情報（プライバシー）</h2>
 <ul>
-<li>預かるもの: Google アカウントのメールアドレスと利用者番号（ログインのため）、表示する名前、写真、札、ひとこと。</li>
+<li>預かるもの: Google アカウントのメールアドレスと利用者番号（ログインのため）、表示する名前、写真、札、ひとこと、机へのひとこと。</li>
+<li>反応を数えるために、ブラウザの中にランダムな番号を置き、その番号と接続元の IP アドレスを、元に戻せない形（ハッシュ）に変えて預かります。押しすぎを止めるためだけに使います。</li>
 <li>メールアドレスは画面に出さず、ほかの人や会社に渡しません。使うのは、ログイン、載せた机についてのお知らせ、決まりに反する投稿を防ぐときだけです。</li>
 <li>投稿は Cloudflare（クラウドの保存先）に置きます。サイトの見られ方は、Google アナリティクスと Cloudflare で数えています（<a href="/about/">このサイトについて</a>）。</li>
 <li>預けた情報をすべて消してほしいときは、{e(s["contact_email"])} へご連絡ください。</li>
 </ul>
-<p class="sa-help">2026年12月12日 制定</p>
+<p class="sa-help">2026年12月12日 制定 ・ 2026年12月15日 反応とひとこと、月のお題を足しました</p>
 </article></main>"""
     return b.page(title=f"決まり｜{NAME}", desc=f"{NAME}に机を載せるときの決まりと、預かる情報について。", path="/archive/rules/", body=body, current="archive")
 
@@ -296,7 +338,10 @@ def build(b, posts: list[dict]) -> list[str]:
     b.write("archive/index.html", build_index(b, desks))
     for d in desks:
         b.write(f"archive/d/{d['id']}/index.html", build_desk(b, d, desks, items))
-    b.write("archive/post/index.html", app_page(b, "/archive/post/", "机を載せる", "post", POST_INNER))
+    th = current_theme(b)
+    box = (f'<label class="sa-check sa-themebox"><input type="checkbox" class="sa-theme-in" value="{b.e(th["month"])}"> '
+           f'{int(th["month"][5:])}月のお題「{b.e(th["title"])}」で載せる<small>お題の机は、月末にシロネが選んで Cozy Desk の X で紹介することがあります(写真と表示する名前を出します)。</small></label>') if th else ""
+    b.write("archive/post/index.html", app_page(b, "/archive/post/", "机を載せる", "post", POST_INNER.replace("{THEME_BOX}", box)))
     b.write("archive/admin/index.html", app_page(b, "/archive/admin/", "承認", "admin", ADMIN_INNER, noindex=True))
     b.write("archive/rules/index.html", build_rules(b))
     b.write("archive/data.json", json.dumps({"changed": changed, "desks": desks}, ensure_ascii=False))

@@ -140,13 +140,14 @@
     fd.append('data', JSON.stringify({
       w: photo.w, h: photo.h, agree: $('.sa-agree').checked, pins, tones: [...tones],
       comment: $('.sa-comment').value, sample: $('.sa-sample-in').checked,
+      theme: $('.sa-theme-in')?.checked ? $('.sa-theme-in').value : '',
     }));
     try {
       const r = await call('/desks', { method: 'POST', body: fd });
       msg(r.status === 'public' ? '載せました。30分ほどで一覧に出ます。' : '受け付けました。Cozy Desk が見てから載せます（ふだんは1日以内）。', true);
       photo = null; pins = []; tones.clear();
       $('.sa-drop').hidden = true; $('.sa-pick').hidden = false; $('.sa-repick').hidden = true;
-      $('.sa-comment').value = ''; $('.sa-agree').checked = false; $$('.sa-tonepick button').forEach((b) => b.classList.remove('on'));
+      $('.sa-comment').value = ''; $('.sa-agree').checked = false; if ($('.sa-theme-in')) $('.sa-theme-in').checked = false; $$('.sa-tonepick button').forEach((b) => b.classList.remove('on'));
       drawPins(); loadMine(); ask('写真を選んでください');
     } catch (e) { msg(e.message); btn.disabled = false; }
   }
@@ -163,6 +164,7 @@
   }
 
   function setupPost() {
+    const th = $('.sa-theme-in'); if (th && new URLSearchParams(location.search).get('theme') === th.value) th.checked = true;
     fetch('/archive/items.json').then((r) => r.json()).then((x) => { items = x; }).catch(() => {});
     $('.sa-tonepick').innerHTML = cfg.tones.map((t) => `<button type="button" data-t="${esc(t)}">${esc(t)}</button>`).join('');
     $('.sa-tonepick').addEventListener('click', (ev) => {
@@ -217,9 +219,21 @@
 
   // ── 承認 ────────────────────────────────────────────────
   let adminStatus = 'pending';
+  const HIDDEN = ['', '知らせが3人で自動で隠し中', '隠した'];
+  async function loadComments(f) {
+    const { comments } = await call('/admin/comments?f=' + f);
+    $('.sa-adminlist').innerHTML = comments.length ? comments.map((c) => `
+      <div class="sa-cmrev" data-cid="${c.id}"><p><b>${esc(c.nickname)}</b> <small>${esc(c.email)}</small> ・ ${new Date(c.created_at * 1000).toLocaleString('ja-JP')}
+        ・ <a href="/archive/d/${c.desk_id}/" target="_blank">机のページ</a>${c.reports ? ` ・ 知らせ ${c.reports}` : ''}${c.hidden ? ` ・ <b>${HIDDEN[c.hidden]}</b>` : ''}</p>
+        <p>${esc(c.body)}</p>
+        <div class="sa-row">${c.hidden !== 2 ? '<button type="button" class="btn" data-c="hide">隠す</button>' : ''}${c.hidden || c.reports ? '<button type="button" class="btn" data-c="show">問題なし(出す)</button>' : ''}<button type="button" class="btn" data-c="delete">消す</button></div></div>`).join('')
+      : '<p class="sa-help">ありません。</p>';
+  }
+
   async function loadAdmin(s) {
     adminStatus = s;
     $$('.sa-tabs button').forEach((b) => b.classList.toggle('on', b.dataset.s === s));
+    if (s === 'reported' || s === 'recent') return loadComments(s);
     const { desks } = await call('/admin/desks?status=' + s);
     $('.sa-adminlist').innerHTML = desks.length ? desks.map((d) => `
       <div class="sa-review" data-id="${d.id}">
@@ -238,6 +252,19 @@
   function setupAdmin() {
     $('.sa-tabs').addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (b) loadAdmin(b.dataset.s); });
     $('.sa-adminlist').addEventListener('click', async (ev) => {
+      const cb = ev.target.closest('button[data-c]');
+      if (cb) {
+        const cid = cb.closest('.sa-cmrev').dataset.cid, a = cb.dataset.c;
+        try {
+          if (a === 'delete') {
+            if (!confirm('このひとことを消しますか？元に戻せません。')) return;
+            await call('/comments/' + cid, { method: 'DELETE' });
+          } else await call(`/admin/comments/${cid}/${a}`, { method: 'POST', json: {} });
+          msg(a === 'hide' ? '隠しました。' : a === 'show' ? '出しました。' : '消しました。', true);
+          loadAdmin(adminStatus);
+        } catch (e) { msg(e.message); }
+        return;
+      }
       const b = ev.target.closest('button[data-a]'); if (!b) return;
       const box = b.closest('.sa-review'), id = box.dataset.id, a = b.dataset.a;
       try {

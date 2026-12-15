@@ -54,3 +54,45 @@ CREATE TABLE IF NOT EXISTS meta (
   key TEXT PRIMARY KEY,
   value TEXT NOT NULL
 );
+
+-- ── 反応とひとこと(2026-12-15 足した) ──────────────────────
+
+-- 月のお題で載せた机(theme は "2026-12" のような月)
+CREATE TABLE IF NOT EXISTS desk_theme (
+  desk_id TEXT PRIMARY KEY,
+  theme TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS desk_theme_theme ON desk_theme(theme);
+
+-- 反応。kind: heart(好き) / mimic(まねしたい) / ask(物が知りたい)
+-- voter はログイン中の人の id か、"v:" + 画面のランダムな番号の SHA-256。ip は押しすぎを止めるための SHA-256
+CREATE TABLE IF NOT EXISTS reactions (
+  desk_id TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  voter TEXT NOT NULL,
+  ip TEXT NOT NULL DEFAULT '',
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (desk_id, kind, voter)
+);
+CREATE INDEX IF NOT EXISTS reactions_ip ON reactions(ip, created_at);
+
+-- ひとこと。hidden: 0 出す / 1 知らせが3人になって自動で隠した / 2 管理する人が隠した
+CREATE TABLE IF NOT EXISTS comments (
+  id TEXT PRIMARY KEY,
+  desk_id TEXT NOT NULL,
+  user_id TEXT NOT NULL,
+  body TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  hidden INTEGER NOT NULL DEFAULT 0,
+  reports INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS comments_desk ON comments(desk_id, created_at);
+CREATE INDEX IF NOT EXISTS comments_user ON comments(user_id, created_at);
+
+-- 「知らせる」を押した人(同じ人は1回だけ数える)
+CREATE TABLE IF NOT EXISTS reports (
+  comment_id TEXT NOT NULL,
+  reporter TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (comment_id, reporter)
+);

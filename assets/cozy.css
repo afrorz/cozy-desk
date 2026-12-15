@@ -1138,3 +1138,49 @@ footer .wrap { position: relative; }
 }
 /* 特集ページの種類のボタン: 本数を小さく添える(2026-12-13) */
 .filters[data-for="feat"] button small { margin-left: 5px; font-size: 11px; opacity: .6; }
+
+/* SHIRO ARCHIVE の反応・ひとこと・月のお題・並べ替え(2026-12-15 本人「この形で作って」) */
+.sa-odai { display: flex; gap: 18px; align-items: center; background: var(--milk); border-radius: var(--radius); padding: 16px 22px; margin: 4px 0 18px; }
+.sa-odai img { width: 27px; height: auto; flex: 0 0 auto; }
+.sa-odai .lb { font-family: var(--f-num); font-size: 12px; color: var(--mute); }
+.sa-odai h2 { font-family: var(--f-disp); font-size: 20px; margin: 0; line-height: 1.5; }
+.sa-odai p { margin: 0; font-size: 13px; color: var(--mute); line-height: 1.7; }
+.sa-odai a { margin-left: auto; white-space: nowrap; background: var(--buy); color: #fff; text-decoration: none; border-radius: 999px; padding: 8px 18px; font-size: 14px; }
+.sa-sort { display: flex; gap: 4px; margin: -8px 0 16px; }
+.sa-sort button { font: inherit; font-size: 13.5px; padding: 3px 12px; border-radius: 999px; background: none; border: 0; color: var(--mute); cursor: pointer; }
+.sa-sort button.on { background: var(--cocoa); color: #fff; }
+.sa-hearts { font-family: var(--f-num); font-size: 12px; color: var(--mute); margin-left: 8px; white-space: nowrap; }
+.sa-rx { display: flex; gap: 8px; margin: 14px 4px 0; flex-wrap: wrap; }
+.sa-rx[hidden] { display: none; }
+.sa-rx button { font: inherit; font-size: 13.5px; border: 1px solid var(--line); background: var(--milk); color: var(--cocoa); border-radius: 999px; padding: 5px 14px; display: flex; gap: 6px; align-items: center; cursor: pointer; }
+.sa-rx button b { font-family: var(--f-num); font-weight: 400; color: var(--mute); }
+.sa-rx button.on { background: var(--blush); border-color: var(--blush); }
+.sa-cm { margin: 44px 0 0; }
+.sa-cm h2 { font-family: var(--f-disp); font-size: 20px; margin: 0 0 14px; }
+.sa-cm h2 span { font-family: var(--f-num); font-size: 14px; color: var(--mute); margin-left: 8px; font-weight: 400; }
+.sa-cm-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.sa-cm-list li { background: var(--milk); border-radius: 16px; padding: 12px 18px; display: grid; grid-template-columns: 30px 1fr; gap: 2px 12px; }
+.sa-cm-list li > i { grid-row: span 2; width: 30px; height: 30px; border-radius: 50%; background: var(--sage); }
+.sa-cm-list li:nth-child(3n+2) > i { background: var(--blush); }
+.sa-cm-list li:nth-child(3n) > i { background: var(--oak); }
+.sa-cm-list .h { font-size: 12.5px; color: var(--mute); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.sa-cm-list .h b { color: var(--cocoa); font-size: 13.5px; }
+.sa-cm-list .own { background: var(--oak); color: #fff; font-size: 11px; padding: 0 8px; border-radius: 999px; }
+.sa-cm-list .acts { margin-left: auto; display: flex; gap: 10px; font-size: 12px; }
+.sa-cm-list p { margin: 0; font-size: 14.5px; white-space: pre-line; overflow-wrap: anywhere; }
+.sa-cm-list .sa-cm-empty { display: block; color: var(--mute); font-size: 13.5px; }
+.sa-cm-form { margin-top: 12px; background: var(--milk); border-radius: 16px; padding: 16px 18px; }
+.sa-cm-form textarea { width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font: inherit; background: #fff; resize: vertical; }
+.sa-cm-form input[name="nickname"] { font: inherit; padding: 6px 12px; border: 1px solid var(--line); border-radius: 10px; margin-right: 8px; }
+.sa-cm-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
+.sa-cm-row small { color: var(--mute); font-size: 12px; line-height: 1.7; }
+.sa-cm-left.over { color: #c0392b; }
+.sa-cm-msg { margin: 6px 0 0; font-size: 13px; color: #c0392b; }
+.sa-cm-msg:empty { display: none; }
+.sa-themebox small { display: block; color: var(--mute); font-size: 12px; }
+.sa-cmrev { background: var(--milk); border-radius: 16px; padding: 12px 18px; margin: 0 0 10px; }
+.sa-cmrev p { margin: 0 0 6px; }
+@media (max-width: 640px) {
+  .sa-odai { flex-wrap: wrap; padding: 14px 16px; }
+  .sa-odai a { margin-left: 0; }
+}

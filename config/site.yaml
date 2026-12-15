@@ -20,6 +20,12 @@ site:
   # SHIRO ARCHIVE(読者の机の投稿)の受け口(archive/ の Worker)と、Google ログインのクライアント ID(秘密ではない)
   archive_api: "https://archive-api.gadgetterminal.com"
   google_client_id: "397368309346-6ohmet3tlepha1brqsbjrnmhp9d0suak.apps.googleusercontent.com"
+  # SHIRO ARCHIVE の月のお題(2026-12-15 本人了承)。その月の物があれば、一覧の上・並べ替え・机を載せる画面に出る
+  # 月末にシロネが「お題の机」から選んで X で紹介する(お題で載せた人は、決まりで了承済み)
+  archive_themes:
+    - month: "2026-12"
+      title: "冬の白デスク"
+      text: "ブランケット・あったかい飲み物・冬の光。月末にシロネが3つ選んで、X で紹介します。"
 
 # 紹介リンク(もしも)。{url} に楽天・Amazon・Yahoo の検索ページのURL(エンコード済み)が入る。GT と同じ書き方
 # もしもでこのサイトを登録して提携が通るまでは空のままにする
