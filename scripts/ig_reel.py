@@ -19,7 +19,7 @@
 }
 - image: 公式の写真の URL か、手元のファイル。crop は元の写真の画素で切り抜く範囲(無ければ窓いっぱいに中央で切る。fx・fy で寄せる位置 0〜1)
   白背景の切り抜き写真は "fit": true で、切らずに窓へ収める
-- video: shorts/gadget-shorts/.cache/yt/<ID>.mp4(add_clip.py が落とした物)。x は 1920 幅の中で 1107 幅を切る左端
+- video: shorts/gadget-shorts/.cache/yt/<ID>.mp4(add_clip.py が落とした物)。x は 1920 幅の中で 1107 幅を切る左端。縦の動画は "cw"(切る幅)・"y"(上端)も書く(窓と同じ形で切る)
 - dur: コマの長さ。写真は既定 2.4 秒
 できる物: 同じ名前の .mp4(リール)・.txt(投稿文)・-sheet.jpg(全コマを並べた確認用)
 """
@@ -140,7 +140,10 @@ def video_card(c: dict, credit: str, out: Path, tmp: Path) -> None:
     if not src.exists():
         raise SystemExit(f"公式動画がありません: {src}(add_clip.py か get_clip で先に落とす)")
     dur = float(c.get("dur", 2.0))
-    fc = (f"[1:v]crop=1107:1080:{int(c.get('x', 406))}:0,scale={BW}:{BH},fps={FPS},format=rgba[v];"
+    # 縦の動画(ショート)は "cw"(切る幅)と "y"(上端)で切る所を決める。書かなければ横の 1920x1080 の動画の形
+    cw = int(c.get("cw", 1107))
+    ch = 1080 if "cw" not in c else round(cw * BH / BW)
+    fc = (f"[1:v]crop={cw}:{ch}:{int(c.get('x', 406))}:{int(c.get('y', 0))},scale={BW}:{BH},fps={FPS},format=rgba[v];"
           f"[2:v]format=gray[m];[v][m]alphamerge[vm];[0:v][vm]overlay=48:{top}:shortest=1,format=yuv420p")
     subprocess.run([FF, "-y", "-loglevel", "error",
                     "-loop", "1", "-framerate", str(FPS), "-i", str(tmp / "base.png"),
