@@ -19,6 +19,11 @@ q: "INFTYLAB M Mouse"
 stores: [amazon, rakuten]
 colors:
   - {name: 白, hex: "#F4F4F2"}
+clips:
+  - file: inftylab-m-mouse/top.mp4
+    caption: "上から見た白い体と銀色のホイール"
+    credit: "INFTYLAB 公式 YouTube"
+    source: "https://www.youtube.com/watch?v=NgaUf0IqCMA"
 sources:
   - {name: "INFTYLAB 公式サイト M Mouse(発売日・値段・つなぎ方・できること・写真)", url: "https://inftylab.benq.com/ja-jp/mouse/m-mouse/ps01.html"}
   - {name: "INFTYLAB 公式サイト M Mouse 仕様(大きさ・重さ・電池・付属品)", url: "https://inftylab.benq.com/ja-jp/mouse/m-mouse/ps01/spec.html"}
