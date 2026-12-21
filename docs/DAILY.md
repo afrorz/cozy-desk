@@ -164,6 +164,14 @@ node scripts/push-cozy.mjs "D:/MyDocument/ClaudeApp/media/CozyDesk/x/drafts/<今
 
 `200 {"created":1,...}` が返れば終わり。
 
+### 本人に頼まれて X の下書きに入れるとき(2026-12-21〜)
+
+本人が「x-poster の投稿を X の下書きに」と言ったら、Claude in Chrome で @Cozy_Desk(左下のアカウントで確かめる)の下書きを作る。
+
+- 文は `python scripts/mark_x_drafted.py --list`(x-poster の Cozy タブの未投稿)の本文・返信をそのまま使う。動画があれば動画、無ければ写真(`assets/x/` の手元のファイル)を付け、返信は「+」でつなげる。保存の前に2つの欄を JS で全文照合する
+- 先に X の下書きの一覧とプロフィールを見て、もう下書き・投稿済みの物は作らない
+- 保存したら `python scripts/mark_x_drafted.py <id> ...` で x-poster を「投稿した」にする(本人「下書きで保存した時点で投稿済みに」)。戻すのは `--undo`
+
 ## 5.5 Instagram のリールを作り、本人の会話へ見せる(2026-12-08〜)
 
 12/8 本人決定: Cozy Desk の Instagram(@cozy_desk.jp)にも、新作ごとにリールを出す。自動では投稿しない。**作って本人に見せ、本人が OK と時刻を言ったら、その会話の Claude が Chrome で出す**(鍵を使う自動投稿はやめた)。見本は YUNZII(12/3)・mirumi(12/8)。
