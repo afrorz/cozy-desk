@@ -108,6 +108,16 @@ git add content assets/x assets/clips assets/thumbs && git -c commit.gpgsign=fal
 
 ## 5. X の下書きを送る
 
+### 試し: X にはリールの動画を付ける(2026-12-21〜、本人「リール流用で試す」)
+
+GT の X が 12/18 から動画に戻したのに合わせて、Cozy Desk の X も写真3枚の代わりに、5.5 で作る Instagram のリール(縦長・音なし)をそのまま付けて試す。写真に戻す時期は本人が決める。
+
+- **順番を入れ替える**: 先に 5.5 の 1〜3(台本・作る・一覧で見る)を済ませてから、この 5 に戻る
+- できた `instagram/reels/<今日の日付>-<名前>.mp4` を `assets/x/<今日の日付>-<名前>.mp4` に写し、`git add assets/x && git -c commit.gpgsign=false commit -m "X 用の動画: <物の名前>" && git push`。公開を待ち、その URL が 200 を返すのを確かめる
+- 下書きの JSON に `"video": "https://cozydesk.gadgetterminal.com/assets/x/<今日の日付>-<名前>.mp4"` を足す。`images` も今までどおり入れておく(写真に戻すときのため。x-poster は動画があれば動画だけを出す)
+- 本文・返信(SPEC)・タグの決まりは変えない
+- 5.5 の 4(本人の会話へ知らせる)は、下書きを送ったあとでよい
+
 `x/drafts/<今日の日付>-new.json` に1件書く(git には入らない)。型と口調は `docs/X_POSTING.md`。
 
 ```json
