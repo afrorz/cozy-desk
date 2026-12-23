@@ -15,7 +15,7 @@ content/posts/*.md → python scripts/build.py → public/ → git push で GitH
 - **記事の書き方は `docs/WRITING.md`。** 公式ページで確かめた事実だけ・使った感想を書かない・値段は「掲載時点」・「技適」などの専門用語を出さない(裏では確かめる)
 - 種類(9つ)・トップの絵の押せる点・紹介リンクは `config/site.yaml`
 - トップの絵 `assets/scene.jpg` は本人が Gemini で作ったもの(2026-10-31)。差し替えたら `scene.points` の位置を合わせ直す
-- **もしもの GT 用の a_id をこのサイトに貼らない。** もしもでこのサイトを登録して提携が通ってから `affiliate:` を埋める。空のあいだは普通の検索リンクを出す
+- **GT など他のサイト用の a_id・a8mat をこのサイトに貼らない。** 楽天・Amazon・Yahoo は、このサイト用のもしものリンクを `config/site.yaml` の `affiliate:` に設定済み
 - 「女性向け」と名乗らない(本人判断)
 - 見た目の元になった見本は `notes\desk-gadgets\design\`
 
