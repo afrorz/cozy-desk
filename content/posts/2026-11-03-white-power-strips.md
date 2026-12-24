@@ -82,7 +82,7 @@ products:
     q: "TP-Link Tapo P300"
   - name: "パナソニック ザ・タップF プレミアム(3コ口) ホワイトレザー WHF2323WLWP"
     short: "ザ・タップF プレミアム"
-    image: "https://panasonicjp.scene7.com/is/image/panasonicjp/WHF2323WLWP_%E6%9C%AC%E4%BD%93%EF%BC%88%E3%82%B3%E3%83%BC%E3%83%89%E3%81%AA%E3%81%97%EF%BC%89?wid=600"
+    image: "https://panasonicjp.scene7.com/is/image/panasonicjp/WHF2323WLWP_main?wid=600"
     image_credit: "パナソニック 公式サイト"
     price: "オープン価格(値段はストアで確認)"
     colors: [{name: ホワイトレザー, hex: "#F2EFEA"}]
