@@ -63,8 +63,8 @@ products:
     q: "エレコム DPAWSN01WH モニターアーム ホワイト"
   - name: "グリーンハウス GH-AMDP1-WH モニターアーム(1画面)"
     short: "グリーンハウス GH-AMDP1-WH"
-    image: "https://image1.shopserve.jp/greenhouse-store.jp/pic-labo/llimg/gh-amdp1-wh.jpg"
-    image_credit: "グリーンハウスストア(グリーンハウス直営店)"
+    image: "https://www.green-house.co.jp/wp-content/uploads/gh-amdp1-wh1.jpg"
+    image_credit: "グリーンハウス 公式サイト"
     price: "6,998円(掲載時点・グリーンハウスストア・税込)"
     colors: [{name: ホワイト, hex: "#F4F4F2"}]
     note: "白いポールに、白い二重のアームがついた1画面用です。机の上から締められるクランプで、画面を前後にも大きく動かせます。"
@@ -72,8 +72,8 @@ products:
     q: "グリーンハウス GH-AMDP1-WH モニターアーム ホワイト"
   - name: "グリーンハウス GH-AMDP2H-WH デュアルモニターアーム(2画面)"
     short: "グリーンハウス GH-AMDP2H-WH"
-    image: "https://image1.shopserve.jp/greenhouse-store.jp/pic-labo/llimg/gh-amdp2h-wh.jpg"
-    image_credit: "グリーンハウスストア(グリーンハウス直営店)"
+    image: "https://www.green-house.co.jp/wp-content/uploads/GH-AMDP2H-WH-01.jpg"
+    image_credit: "グリーンハウス 公式サイト"
     price: "11,998円(掲載時点・グリーンハウスストア・税込)"
     colors: [{name: ホワイト, hex: "#F4F4F2"}]
     note: "1本の白いポールから2本のアームが伸びる2画面用です。2枚のモニターを白い支柱ひとつで支えるので、机の上がすっきりします。"
@@ -86,6 +86,8 @@ sources:
   - {name: エレコム公式サイト(DPAWSN01WH), url: "https://www.elecom.co.jp/products/DPAWSN01WH.html"}
   - {name: グリーンハウスストア(GH-AMDP1), url: "https://www.greenhouse-store.jp/SHOP/45116771360.html"}
   - {name: グリーンハウスストア(GH-AMDP2H), url: "https://www.greenhouse-store.jp/SHOP/GH-AMDP2H-.html"}
+  - {name: グリーンハウス公式サイト(GH-AMDP1シリーズ), url: "https://www.green-house.co.jp/products/gh-amdp1/"}
+  - {name: グリーンハウス公式サイト(GH-AMDP2Hシリーズ), url: "https://www.green-house.co.jp/products/gh-amdp2h/"}
   - {name: サンワダイレクト 100-LAC008, url: "https://direct.sanwa.co.jp/ItemAttr/100-LAC008"}
   - {name: サンワダイレクト 100-LACD009W(ホワイト), url: "https://direct.sanwa.co.jp/ItemPage/100-LACD009W"}
   - {name: サンワダイレクト 100-LAC008W(ホワイト), url: "https://direct.sanwa.co.jp/ItemPage/100-LAC008W"}
