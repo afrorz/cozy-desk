@@ -1,6 +1,7 @@
 ---
 title: "親指でくるっと拡大。ナカバヤシの白い感動ホイールマウス"
 date: 2026-12-08
+updated: 2026-12-27
 category: mouse
 kind: new
 origin: jp
@@ -15,7 +16,7 @@ thumbnails:
   - "https://www.nakabayashi.co.jp/product_files/27655/4902205276555.jpg"
 price: "8,140円(5ボタン MUS-DKF273W)・8,932円(6ボタン MUS-DKS274W)。どちらもメーカー希望小売価格・税込・掲載時点"
 q: "MUS-DKF273W"
-stores: [rakuten]
+stores: [rakuten, yahoo]
 colors:
   - {name: ホワイト, hex: "#F4F4F1"}
 sources:

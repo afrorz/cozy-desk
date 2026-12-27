@@ -1,17 +1,20 @@
 ---
 title: "ふたの色を7色から。レノボのノートPC IdeaPad Vibe"
 date: 2026-12-03
+updated: 2026-12-27
 category: pc
 kind: new
 origin: jp
 product: "Lenovo IdeaPad Vibe Gen 12"
-summary: "レノボのノートPC「IdeaPad Vibe Gen 12」が12月4日に発売予定です。チルブルー、ドリーミーバイオレット、ゼングリーンなど7色。同じ色のマウスも出ます。236,280円から(掲載時点・税込)。"
+summary: "レノボのノートPC「IdeaPad Vibe Gen 12」が12月4日に発売されました。チルブルー、ドリーミーバイオレット、ゼングリーンなど7色。同じ色のマウスも出ます。236,280円から(掲載時点・税込)。"
 thumbnail: "https://p2-ofp.static.pub/ShareResource/optimized/pdp/ideapad/ideapad-vibe-series/LEN101I0160/Oct-2026/gallery-0-color-variation.png"
 thumbnail_alt: "7色のノートPCを輪のように並べたところ。黄色、ピンクがかった紫、緑、紺、灰色、水色、コーラル"
 thumbnail_credit: "レノボ・ジャパン 公式サイト"
 thumb_fit: true
 single_thumb: true   # 7色の写真1枚で見せる(12/5 本人)
 price: "236,280円から(掲載時点・税込・レノボ発表の価格)"
+q: "IdeaPad Vibe Gen 12"
+stores: [rakuten, yahoo]
 colors:
   - {name: チルブルー, hex: "#C3D9DA"}
   - {name: ドリーミーバイオレット, hex: "#D3BCC6"}
@@ -62,11 +65,11 @@ sources:
 | カメラ | レンズをふさげる小さなシャッターつき |
 | 型 | 中の部品の違いで、14型(AMD)・15.3型(AMD)・14型(Snapdragon)の3つ |
 | 値段 | 236,280円から(掲載時点・税込・レノボ発表の価格) |
-| 発売 | 2026年12月4日(予定)。レノボの直販サイトでは12月11日から販売開始の予定 |
+| 発売 | 2026年12月4日 |
 | 同じ色のマウス | Lenovo 350 Bluetooth サイレントマウス。チルブルーは2026年12月、ほかの6色は2027年1月中旬以降の予定。1,980円(税込・予定) |
 
 ![やわらかな緑のノートPCを後ろから](https://p2-ofp.static.pub/ShareResource/optimized/pdp/ideapad/ideapad-vibe-series/LEN101I0160/Oct-2026/gallery-13-laptop-rear.png)
 
 <small>ゼングリーン。画像: レノボ・ジャパン 公式サイト</small>
 
-掲載時点では、楽天・Amazon・Yahoo!ショッピングにはまだ本体が並んでいません(同じ名前で出ているのは画面の保護フィルムです)。レノボの[直販サイトのページ](https://www.lenovo.com/jp/ja/p/laptops/ideapad/ideapad-vibe-series/lenovo-ideapad-vibe-gen-12-14-inch-amd/len101i0160)で、販売開始の予定を確かめられます。
+楽天市場とYahoo!ショッピングでは、コジマやケーズデンキなどの家電量販店が本体を扱っています(12月27日に確認)。色と画面の大きさで値段が変わるので、商品名の色を見て選んでください。レノボの[直販サイトのページ](https://www.lenovo.com/jp/ja/p/laptops/ideapad/ideapad-vibe-series/lenovo-ideapad-vibe-gen-12-14-inch-amd/len101i0160)でも、7色の写真を見られます。

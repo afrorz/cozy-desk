@@ -1,6 +1,7 @@
 ---
 title: "ヤシの木が浮かぶ耳あて。Turtle Beach のパステルヘッドセット"
 date: 2026-12-12
+updated: 2026-12-27
 category: gear
 kind: new
 origin: jp
@@ -16,7 +17,7 @@ thumbnails:
   - "https://cdn.shopify.com/s/files/1/0556/5795/5430/files/10_Recon-70_Wired_Pacific_Skyline_2400x1350_5720af55-b2d1-417d-b8d5-525a52102fb3.png"
 price: "オープン価格(掲載時点)"
 q: "Recon 70 Pacific Skyline"
-stores: [amazon]
+stores: [amazon, rakuten, yahoo]
 colors:
   - {name: Pacific Skyline, hex: "#9FE0CF"}
   - {name: Pacific Skyline, hex: "#F4B49E", tone: ピンク}
@@ -58,6 +59,6 @@ sources:
 | 耳あて | 合成皮革とクッション |
 | 値段 | オープン価格(掲載時点) |
 | 発売 | 2026年12月11日(日本) |
-| 売っている所 | TURTLE BEACH 公式ストア・Amazon・家電量販店(メーカー発表) |
+| 売っている所 | TURTLE BEACH 公式ストア(楽天市場・Yahoo!ショッピングにもあり)・Amazon・家電量販店 |
 
 同じ色のワイヤレスコントローラー「Pacific Skyline Wireless Controller」も、アメリカの公式ストアで出ています。

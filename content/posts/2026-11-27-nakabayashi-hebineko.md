@@ -1,6 +1,7 @@
 ---
 title: "腕にくるんと巻きつく。ナカバヤシのリストレスト へびねこ"
 date: 2026-11-27
+updated: 2026-12-27
 category: mouse
 kind: new
 origin: jp
@@ -17,7 +18,7 @@ colors:
   - {name: グリーン, hex: "#B5BE95"}
   - {name: イエロー, hex: "#F3E5B8"}
 q: "へびねこ WR-HN01"
-stores: [rakuten]
+stores: [rakuten, yahoo]
 sources:
   - {name: "ナカバヤシ プレスリリース(PR TIMES、2026年11月27日。使い方・色・値段・大きさ・重さ・発売時期・写真)", url: "https://prtimes.jp/main/html/rd/p/000000259.000098606.html"}
 ---
@@ -70,4 +71,4 @@ sources:
 
 <small>グレー。画像: ナカバヤシ(PR TIMES)</small>
 
-掲載時点では、楽天市場のお店で取り寄せの注文を受け付けています。
+楽天市場とYahoo!ショッピングのお店が扱っています(12月27日に確認)。

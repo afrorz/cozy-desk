@@ -1,11 +1,12 @@
 ---
 title: "Macの横に白と銀のマウス。BenQの新ブランドINFTYLAB"
 date: 2026-12-21
+updated: 2026-12-27
 category: mouse
 kind: new
 origin: jp
 product: "INFTYLAB M Mouse PS01"
-summary: "BenQ の Mac 向けの新しいブランド「INFTYLAB」から、白い体に銀色のホイールを通したマウス「M Mouse」が12月23日に日本で発売されます。重さは85g。値段は15,120円(掲載時点・INFTYLAB 公式ストア)です。"
+summary: "BenQ の Mac 向けの新しいブランド「INFTYLAB」から、白い体に銀色のホイールを通したマウス「M Mouse」が12月23日に日本で発売されました。重さは85g。値段は15,120円(掲載時点・INFTYLAB 公式ストア)です。"
 thumbnail: "https://image.benq.com/is/image/benqco/0-m-mouse-thumbnail?fmt=jpg&wid=1200"
 thumbnail_alt: "上から見た白いマウス。まん中に銀色のホイールが縦に通り、左の横にもボタンがある"
 thumbnail_credit: "INFTYLAB 公式サイト"
@@ -32,7 +33,7 @@ sources:
 
 ## シロネの推しポイント
 
-白い体のまん中に、銀色のホイールがすっと1本。BenQ が Mac のために立ち上げた新しいブランド「INFTYLAB」のマウス「M Mouse」が、12月23日に日本で発売されます。
+白い体のまん中に、銀色のホイールがすっと1本。BenQ が Mac のために立ち上げた新しいブランド「INFTYLAB」のマウス「M Mouse」が、12月23日に日本で発売されました。
 
 銀色のホイールと白い体の組み合わせは、シルバーの MacBook や白い iMac の横に置くと、同じ仲間のように並びます。上から見ると卵のような形で、左の横には親指を添える所とボタンがあります。
 
@@ -75,5 +76,5 @@ Mac のトラックパッドのように、画面をすーっとなめらかに�
 
 <small>ボタンと裏の作り。画像: INFTYLAB 公式サイト</small>
 
-- 掲載時点では、楽天・Amazon の商品ページはまだ出ていません(発売は12月23日)。下のボタンから探せます
+- 楽天市場では、BenQ の公式店が扱っています(12月27日に確認)
 - なめらかに送るモードと、画面に丸いメニューを出す機能(Quick Pie)は、INFTYLAB のパソコン用のアプリが要ります

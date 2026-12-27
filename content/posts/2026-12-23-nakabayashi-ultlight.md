@@ -1,6 +1,7 @@
 ---
 title: "約49gの軽いマウス。ナカバヤシ ULTLIGHT の白とマゼンタ"
 date: 2026-12-23
+updated: 2026-12-27
 category: mouse
 kind: new
 origin: jp
@@ -16,7 +17,7 @@ thumbnails:
   - "https://www.nakabayashi.co.jp/_files/_ck/images/release/2026/261217_%E3%82%A6%E3%83%AB%E3%83%88%E3%83%A9%E3%82%A4%E3%83%88_6.jpg"
 price: "6,886円(メーカー希望小売価格・税込・掲載時点)"
 q: "MUS-DKF265W"
-stores: [rakuten]
+stores: [rakuten, yahoo]
 colors:
   - {name: ホワイト, hex: "#F2F3F5"}
   - {name: マゼンタ, hex: "#E0407F"}
