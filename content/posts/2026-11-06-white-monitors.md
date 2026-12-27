@@ -29,9 +29,9 @@ products:
     mon: {w: 54.2, h: 42.5, d: 18.0}
   - name: "アイ・オー・データ EX-C242SDW-F ホワイト(23.8型)"
     short: "EX-C242SDW-F"
-    image_front: "https://www.iodata.jp/product/lcd/wide/ex-c2sd-f/ex-c2sd-f_front_w_238_640.jpg"
-    image: "https://www.iodata.jp/product/lcd/wide/ex-c2sd-f/ex-c2sd-f_back_w_238_640.jpg"
-    image_credit: "アイ・オー・データ 公式サイト"
+    image_front: "https://www.ioplaza.jp/img/goods/1/4957180182797_1.jpg"
+    image: "https://www.ioplaza.jp/img/goods/3/4957180182797_3.jpg"
+    image_credit: "アイ・オー・データ 公式ストア ioPLAZA(同じ本体の LCD-C242SDW-F)"
     price: "26,800円(掲載時点・Amazon.co.jp・税込)"
     colors: [{name: ホワイト, hex: "#F5F4F0"}]
     note: "前の枠・背中・支柱・台座まで真っ白な、日本のメーカーの1台です。高さを15cm変えられ、縦にも回せます。USB-C のケーブル1本で、ノートパソコンの画面を映しながら充電もできます。同じ形の27型(EX-C272SDW-F)もあります。"
@@ -94,6 +94,7 @@ sources:
   - {name: Pixio 公式ストア PX278 Wave White, url: "https://pixiogaming.jp/products/px278wavew"}
   - {name: Pixio 公式ストア PX277 OLEDMAX V2 White, url: "https://pixiogaming.jp/products/px277oledmaxv2w"}
   - {name: アイ・オー・データ EX-C2SD-F シリーズ, url: "https://www.iodata.jp/product/lcd/wide/ex-c2sd-f/"}
+  - {name: ioPLAZA LCD-C242SDW-F(写真), url: "https://www.ioplaza.jp/shop/g/g1000-01770051-00000001/"}
   - {name: BenQ GW2786TC, url: "https://www.benq.com/ja-jp/monitor/home/gw2786tc.html"}
   - {name: LG 27US550-W, url: "https://www.lg.com/jp/monitors/4k-5k-monitors/27us550-w/"}
 ---
