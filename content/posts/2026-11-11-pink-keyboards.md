@@ -10,6 +10,9 @@ thumbnail: "https://cdn.shopify.com/s/files/1/0692/4786/0967/files/Flow_Lite_84_
 thumbnail_alt: "Lofree Flow Lite 84 のピンク。本体もキーも淡いピンクで、右上に小さな金色のつまみがある薄いキーボード"
 thumbnail_credit: "Lofree Japan 公式ストア"
 thumb_fit: true
+board_style: scene         # 看板を、青白い部屋の絵＋題＋物の写真にする(2027-01-01 本人「残り14本も同様に」)
+board_image: "/assets/boards/pink-keyboards.jpg"
+board: {lead: "白いデスクに似合うかわいい色", title: "ピンクのキーボード9選"}
 colors:
   - {name: ピンク, hex: "#F2D3CF"}
   - {name: ローズ, hex: "#EBC9C6"}

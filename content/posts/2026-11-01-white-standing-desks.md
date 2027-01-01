@@ -10,6 +10,9 @@ thumbnail_alt: "天板も脚も白い電動昇降デスク"
 thumbnail_credit: "Pixio 公式ストア"
 thumb_fit: true
 hero_light: true   # 公式の写真の置き場所が遅い(約1.2秒)ので、余白を切って軽くした物を出す
+board_style: scene         # 看板を、青白い部屋の絵＋題＋物の写真にする(2027-01-01 本人「残り14本も同様に」)
+board_image: "/assets/boards/white-standing-desks.jpg"
+board: {lead: "立っても座っても白いまま", title: "脚まで白い昇降デスク7選"}
 colors:
   - {name: ホワイト, hex: "#F7F6F2"}
 products:

@@ -9,6 +9,9 @@ thumbnail: "https://cdn.shopify.com/s/files/1/0322/6488/0265/files/newmain2_bd56
 thumbnail_alt: "NuPhy Air75 V3 のホワイト。白いキーに、ところどころ赤・黄・緑のキーが入った薄いキーボード"
 thumbnail_credit: "NuPhy 日本代理店 DIGIART"
 thumb_fit: true
+board_style: scene         # 看板を、青白い部屋の絵＋題＋物の写真にする(2027-01-01 本人「残り14本も同様に」)
+board_image: "/assets/boards/white-mechanical-keyboards.jpg"
+board: {lead: "打つのが楽しい、日本で今買える", title: "白いキーボード8選"}
 colors:
   - {name: ホワイト, hex: "#F6F6F4"}
 products:

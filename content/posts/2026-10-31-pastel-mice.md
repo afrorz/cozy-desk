@@ -9,6 +9,9 @@ thumbnail: "https://resource.logitech.com/content/dam/logitech/en/products/mice/
 thumbnail_alt: "ロジクール Pebble Mouse 2 M350s のローズ。丸みのある薄いマウス"
 thumbnail_credit: "ロジクール 公式サイト"
 thumb_fit: true
+board_style: scene         # 看板を、青白い部屋の絵＋題＋物の写真にする(2027-01-01 本人「残り14本も同様に」)
+board_image: "/assets/boards/pastel-mice.jpg"
+board: {lead: "手もとに淡い色をひとつ", title: "白とローズのマウス7選"}
 colors:
   - {name: オフホワイト, hex: "#F2EFE8"}
   - {name: ローズ, hex: "#E9C5C8"}

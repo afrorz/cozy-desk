@@ -9,6 +9,9 @@ thumbnail: "https://cdn.shopify.com/s/files/1/0747/3768/0702/files/MR3_2_1.jpg?v
 thumbnail_alt: "白い箱型のスピーカーが2つ並び、銅色のコーンが見える"
 thumbnail_credit: "EDIFIER 日本公式ストア"
 thumb_fit: true
+board_style: scene         # 看板を、青白い部屋の絵＋題＋物の写真にする(2027-01-01 本人「残り14本も同様に」)
+board_image: "/assets/boards/white-pc-speakers.jpg"
+board: {lead: "モニターの横がすっきり見える", title: "白いPCスピーカー8選"}
 colors:
   - {name: ホワイト, hex: "#F4F3EF"}
 products:

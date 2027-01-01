@@ -9,6 +9,9 @@ thumbnail: "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f
 thumbnail_alt: "ガラスごしにピンクや水色に光る3つのファンが見える、白い PC ケース"
 thumbnail_credit: "CORSAIR 公式サイト"
 thumb_fit: true
+board_style: scene         # 看板を、青白い部屋の絵＋題＋物の写真にする(2027-01-01 本人「残り14本も同様に」)
+board_image: "/assets/boards/white-pc-cases.jpg"
+board: {lead: "ガラス越しに淡く光る", title: "白いPCケース8選"}
 colors:
   - {name: ホワイト, hex: "#F4F4F2"}
 products:

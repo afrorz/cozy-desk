@@ -9,6 +9,9 @@ thumbnail: "https://cdn.shopify.com/s/files/1/0535/0873/5151/files/pxch300_item_
 thumbnail_alt: "背もたれと脚が白く、座面が淡いピンクの Pixio PXCH300PK"
 thumbnail_credit: "Pixio 公式ストア"
 thumb_fit: true
+board_style: scene         # 看板を、青白い部屋の絵＋題＋物の写真にする(2027-01-01 本人「残り14本も同様に」)
+board_image: "/assets/boards/white-gaming-chairs.jpg"
+board: {lead: "淡いピンクも、白いデスクの前に", title: "白いゲーミングチェア7選"}
 colors:
   - {name: ホワイト, hex: "#F4F2EE"}
   - {name: ピンク, hex: "#EBD3E0"}

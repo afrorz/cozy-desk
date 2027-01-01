@@ -9,6 +9,9 @@ thumbnail: "https://www.dospara.co.jp/on/demandware.static/-/Sites-dospara-catal
 thumbnail_alt: "前と横がガラスの白いケースの中で、3つのファンが水色に光るゲーミングPC"
 thumbnail_credit: "ドスパラ 公式通販"
 thumb_fit: true
+board_style: scene         # 看板を、青白い部屋の絵＋題＋物の写真にする(2027-01-01 本人「残り14本も同様に」)
+board_image: "/assets/boards/white-gaming-pcs.jpg"
+board: {lead: "組み立てずに届く、デスクの主役", title: "白いゲーミングPC6選"}
 colors:
   - {name: ホワイト, hex: "#F6F6F4"}
 products:

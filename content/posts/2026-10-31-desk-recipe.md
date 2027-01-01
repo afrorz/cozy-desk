@@ -8,6 +8,10 @@ summary: "トップの絵の白いデスクに載っている物を、1つずつ
 thumbnail: "/assets/scene.jpg"
 thumbnail_alt: "白いデスクに白いPC、2台のモニター、キーボード、スピーカーが並び、壁に淡いピンクと紫の六角形のライトが光る部屋"
 thumbnail_credit: "Cozy Desk"
+board_style: scene         # 看板を、青白い部屋の絵＋題＋物の写真にする(2027-01-01 本人「残り14本も同様に」)
+board_image: "/assets/scene.jpg"
+board: {lead: "まるごと真似できる", title: "この白いデスク 全12点"}
+board_items: [2, 3, 4, 12]   # 看板に並べる物の番号(12点全部だと小さすぎる)
 colors:
   - {name: ホワイト, hex: "#F7F6F2"}
   - {name: オフホワイト, hex: "#F1EEE7"}

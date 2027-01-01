@@ -9,6 +9,9 @@ thumbnail: "https://cdn.shopify.com/s/files/1/0508/4381/2001/files/D1402N21.jpg?
 thumbnail_alt: "Anker Soundcore Space 2 のオフホワイト。丸みのある白いヘッドホン"
 thumbnail_credit: "Anker Japan 公式ストア"
 thumb_fit: true
+board_style: scene         # 看板を、青白い部屋の絵＋題＋物の写真にする(2027-01-01 本人「残り14本も同様に」)
+board_image: "/assets/boards/white-headphones.jpg"
+board: {lead: "首にかけても絵になる", title: "淡い色のヘッドホン8選"}
 colors:
   - {name: ホワイト, hex: "#F5F4F0"}
   - {name: オフホワイト, hex: "#F1ECE3"}

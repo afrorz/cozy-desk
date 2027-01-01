@@ -1193,6 +1193,8 @@ def build_post(p: dict, posts: list[dict]) -> str:
     c = CAT[p["category"]]
     fig = ""
     shots = [(i, it) for i, it in enumerate(p.get("products") or [], 1) if it.get("image")][:12]
+    if p.get("board_items"):  # 看板に並べる物の番号を選ぶ(物が多いと写真が小さくなりすぎるため。2027-01-01 まるごと真似の12点)
+        shots = [x for x in shots if x[0] in p["board_items"]]
     if p.get("board_style") == "note" and len(shots) >= 3:  # 記事ごとに選ぶ(11/2 本人「とりあえずガジェットポーチだけ」)
         fig = note_board(p, shots)
     elif p.get("board_style") == "garland" and p.get("board_image") and p.get("board_pins") and shots:  # この記事だけ(11/3)

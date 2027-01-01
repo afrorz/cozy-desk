@@ -9,6 +9,9 @@ thumbnail: "https://cdn.shopify.com/s/files/1/0551/2632/7355/files/lite_f_3000px
 thumbnail_alt: "背もたれも座面も白いメッシュの COFO Chair Lite ホワイト"
 thumbnail_credit: "COFO 公式ストア"
 thumb_fit: true
+board_style: scene         # 看板を、青白い部屋の絵＋題＋物の写真にする(2027-01-01 本人「残り14本も同様に」)
+board_image: "/assets/boards/white-mesh-chairs.jpg"
+board: {lead: "あなたのクリエイティブを刺激する", title: "白いメッシュチェア特集"}
 colors:
   - {name: ホワイト, hex: "#F4F4F2"}
   - {name: ライトグレー, hex: "#E3E4E6"}
