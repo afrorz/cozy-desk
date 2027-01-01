@@ -9,6 +9,9 @@ thumbnail: "https://cdn.shopify.com/s/files/1/0535/0873/5151/files/PX248WAVE_wh_
 thumbnail_alt: "Pixio PX249 Wave のホワイトを後ろから見たところ。背中も脚も白い"
 thumbnail_credit: "Pixio 公式ストア"
 thumb_fit: true
+board_style: scene         # 看板を、Gemini で作った青白い部屋の絵＋題＋物の写真にする(2027-01-01 本人「白いモニター6選も同様に」)
+board_image: "/assets/boards/white-monitors.jpg"
+board: {lead: "机の上がひとつながりの白に", title: "背中まで白いモニター6選"}
 colors:
   - {name: ホワイト, hex: "#F5F4F0"}
   - {name: パステルピンク, hex: "#F2D3D6"}
