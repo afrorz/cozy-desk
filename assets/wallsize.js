@@ -15,16 +15,16 @@ var parts=[];if(best.a)parts.push('9枚のセット'+(best.a>1?'×'+best.a:''));
 var t='Shapes ヘキサゴンなら、'+parts.join('＋')+'で'+best.tot+'枚・'+yen(best.cost)+'(掲載時点)。';
 if(best.b)t+='5枚のセットは掲載時点で在庫なし。';if(n>21)t+='21枚をこえるので、電源を足す必要があります。';return t}
 function draw(){s.innerHTML='';var mw=54,mh=32.5,my=170-8-mh-14,ks=Object.keys(P);
-s.appendChild(el('rect',{x:0,y:170,width:182,height:8,fill:'#EAE2D8'}));
-s.appendChild(el('rect',{x:91-mw/2,y:my,width:mw,height:mh,rx:1.5,fill:'#FBF9F6',stroke:'#D8CFC6','stroke-width':.6}));
+s.appendChild(el('rect',{x:0,y:170,width:182,height:8,fill:'#DCE6F1'}));
+s.appendChild(el('rect',{x:91-mw/2,y:my,width:mw,height:mh,rx:1.5,fill:'#FFFFFF',stroke:'#C3D2E3','stroke-width':.6}));
 s.appendChild(el('rect',{x:91-mw/2+1.2,y:my+1.2,width:mw-2.4,height:mh-4,rx:.6,fill:'#E9DDF3'}));
-s.appendChild(el('rect',{x:88,y:my+mh,width:6,height:170-my-mh,fill:'#E4DCD3'}));
-var t=el('text',{x:91,y:my+mh/2+2,'text-anchor':'middle','font-size':3.6,fill:'#8C8178'});t.textContent='24インチのモニター';s.appendChild(t);
+s.appendChild(el('rect',{x:88,y:my+mh,width:6,height:170-my-mh,fill:'#D5E1EE'}));
+var t=el('text',{x:91,y:my+mh/2+2,'text-anchor':'middle','font-size':3.6,fill:'#637287'});t.textContent='24インチのモニター';s.appendChild(t);
 var ghosts={};
 if(!ks.length)ghosts[key(5,4)]=[5,4];
 else if(mode=='edit'&&ks.length<MAX)ks.forEach(function(k){var c=k.split(',').map(Number);nb(c[0],c[1]).forEach(function(n){var kk=key(n[0],n[1]);if(P[kk]===undefined)ghosts[kk]=n})});
 Object.keys(ghosts).forEach(function(k){var g=ghosts[k];s.appendChild(hex(g[0],g[1],{'class':'ws-ghost',tabindex:0,role:'button','aria-label':'ここに1枚足す','data-k':k}))});
-ks.forEach(function(k){var c=k.split(',').map(Number);s.appendChild(hex(c[0],c[1],{'class':'ws-panel',fill:C[P[k]][1],stroke:'#E7DFD7','stroke-width':.8,tabindex:0,role:'button','aria-label':(mode=='edit'?'このパネルを消す':'このパネルの色を変える'),'data-k':k}))});
+ks.forEach(function(k){var c=k.split(',').map(Number);s.appendChild(hex(c[0],c[1],{'class':'ws-panel',fill:C[P[k]][1],stroke:'#D6E2EF','stroke-width':.8,tabindex:0,role:'button','aria-label':(mode=='edit'?'このパネルを消す':'このパネルの色を変える'),'data-k':k}))});
 if(!ks.length){z.textContent='点線の六角形を押して、1枚目を置いてください';kit.textContent='';return}
 var xs=[],ys=[];ks.forEach(function(k){var c=k.split(',').map(Number),p=xy(c[0],c[1]);xs.push(p[0]);ys.push(p[1])});
 var w=Math.max.apply(0,xs)-Math.min.apply(0,xs)+2*R,h=Math.max.apply(0,ys)-Math.min.apply(0,ys)+H;

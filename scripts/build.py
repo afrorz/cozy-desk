@@ -1023,7 +1023,7 @@ def decorate_guide(html_: str) -> str:
     return html_
 
 
-TAPES = ["#F3C9D1", "#CFE0E8", "#E8DCC8", "#D9E5CF"]
+TAPES = ["#F3C9D1", "#CFE0E8", "#DDD6F0", "#D9E5CF"]
 TILTS = [-5, 4, -3, 5, 4, -6, 7, -4, 3, -2, 6, -5]
 
 # {{monfit}}: 載せたモニターを、選んだ横幅の机に正面から並べる図(2026-11-06 白いモニターの記事)。
