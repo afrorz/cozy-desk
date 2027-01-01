@@ -11,6 +11,9 @@ thumbnail_alt: "横長で白い、Creative Sound Blaster GS3 のホワイト"
 thumbnail_credit: "クリエイティブ・メディア 公式サイト"
 thumb_fit: true
 hero_light: true   # 公式の写真の置き場所が遅い(約1.2秒)ので、余白を切って軽くした物を出す
+board_style: scene         # 看板を、青白い部屋の絵＋題＋物の写真にする(2027-01-01 本人「残り14本も同様に」)
+board_image: "/assets/boards/white-soundbars.jpg"
+board: {lead: "モニター下にすっきり置ける", title: "白いサウンドバー4選"}
 colors:
   - {name: ホワイト, hex: "#F5F5F3"}
 products:

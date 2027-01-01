@@ -9,6 +9,9 @@ thumbnail: "https://francfranc.com/cdn/shop/files/1111070070042_d1_1200x1200.jpg
 thumbnail_alt: "クリーム色の丸い鉢に入った、Francfranc のモンステラのアートグリーン"
 thumbnail_credit: "Francfranc 公式オンラインストア"
 thumb_fit: true
+board_style: scene         # 看板を、青白い部屋の絵＋題＋物の写真にする(2027-01-01 本人「残り14本も同様に」)
+board_image: "/assets/boards/desk-plants.jpg"
+board: {lead: "白いデスクの角に、小さな緑を", title: "白い鉢のグリーン8選"}
 colors:
   - {name: ホワイト, hex: "#F5F3EE"}
   - {name: グリーン, hex: "#CFE0C8"}

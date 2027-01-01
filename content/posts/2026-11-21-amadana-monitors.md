@@ -9,6 +9,9 @@ thumbnail: "https://cdn.shopify.com/s/files/1/0719/6658/9067/files/189482259_o1.
 thumbnail_alt: "白い amadana DS10 をななめ前から見たところ。白い台座の角に、木目の色の板"
 thumbnail_credit: "amadana 公式ストア"
 thumb_fit: true
+board_style: scene         # 看板を、青白い部屋の絵＋題＋物の写真にする(2027-01-01 本人「残り14本も同様に」)
+board_image: "/assets/boards/amadana-monitors.jpg"
+board: {lead: "木目の台座がのぞく", title: "amadanaのモニター4選"}
 colors:
   - {name: ホワイト, hex: "#F4F4F2"}
 products:
