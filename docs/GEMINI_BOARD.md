@@ -9,7 +9,7 @@
 |---|---|
 | 1画面用のアームに、モニター2台がついていた | 物の「数」と「つながり方」を具体的に書く。2画面用なら「1本の柱から2本の腕、それぞれが1台を支える」まで書く |
 | 椅子がふつうの椅子だった(本人はゲーミングチェア風がよかった) | 部屋に置く家具の種類を毎回書く。椅子は白いゲーミングチェア風(下の共通の文) |
-| 床のフローリングが茶色かった | 床は毎回「ほぼ白の、白く塗った明るいオーク」と書く(下の共通の文) |
+| 床のフローリングが茶色かった | 床は毎回「ほぼ白の、青みのある淡い木」と書く(下の共通の文) |
 | 画像が横1024ピクセルで小さかった | 「高解像度・横2000ピクセル以上」と書き、本人にも大きいサイズで出してもらうよう伝える |
 | 左下に机の角と床が入り、写真を乗せる場所が狭かった | 「左半分は上から下まで何もない壁と床だけ」と書く |
 | 机が壁から離れて、宙に浮いたように見えた(キーボード) | 「机の奥のふちは壁にぴったりつける」と書く |
@@ -23,22 +23,24 @@
 | 絵の左の空きが狭く、物の写真が主役にかかった(11/22) | 届いた絵の左の壁を、左端の壁を引きのばして広げてから使ってよい(継ぎ目はぼかす)。机と主役は右へ寄る |
 | 文で頼んでも横1024ピクセルのまま | Gemini の保存の選択肢(高画質・拡大)を本人に使ってもらう。なければそのまま使う |
 
+共通の文の色は、2027-01-01 にベージュから青白へ書き換えた(サイトの色の変更に合わせる)。1回で決まった例は docs/boards/white-desks.txt。
+
 ## 共通の文(毎回そのまま入れる)
 
 ```
 One single continuous room scene, seen in one shot. Not a split image, not a diptych, not two panels — the wall, the light and the floor continue smoothly across the whole picture.
 
-Style: a soft, minimal 3D illustration of a cozy, all-white home office, like a pastel interior render. Warm off-white walls, soft diffused morning light from a window on the right, gentle leaf shadows on the wall.
+Style: a soft, minimal 3D illustration of a cozy, all-white home office, like a pastel interior render. Cool white walls with a faint blue tint, soft pale-blue daylight from a window on the right, gentle soft shadows. The overall color is white with a hint of blue, NEVER beige, cream or yellow.
 
-Floor: very pale whitewashed oak flooring, almost white with a faint warm cream tint. Never brown or medium wood.
+Floor: almost white, cool pale wood. Never brown, beige or medium wood.
 
-Furniture: one simple straight rectangular white desk (not L-shaped, not a corner desk), with its back edge pushed flush against the wall (no gap between the desk and the wall). If a chair is visible, it is a white gaming-style chair (tall backrest with side wings, headrest pillow, lumbar pillow) in off-white and cream with subtle blush-pink accents. No black parts.
+Furniture: one simple straight rectangular white desk (not L-shaped, not a corner desk), with its back edge pushed flush against the wall (no gap between the desk and the wall). If a chair is visible, it is a white gaming-style chair (tall backrest with side wings, headrest pillow, lumbar pillow) in white and cool pale grey with subtle soft-pink accents. No black parts.
 
 Camera: facing the back wall almost straight on, from slightly above and slightly to the left, like a product photo of a desk setup. The front edge of the desk runs almost horizontally across the lower part of the picture (the desk corner never points at the camera). The camera is near the desk, not far away in the room.
 
 Layout and sizes: the desk stands against the back wall. The desk top fills the right 60% of the picture and runs off the right and bottom edges of the frame. The hero product is LARGE (about one third of the image width). To the left of the desk, only the same wall continues as calm empty space with soft light — about 40% of the picture, nothing placed there (a title card and product photos will be added later).
 
-Color palette: off-white, cream, light beige, soft blush pink, pale lavender, pale grey. No black or dark objects.
+Color palette: white, cool pale grey, pale sky blue, and only a few small accents of soft pink. No black, no brown, no beige objects.
 
 No brand logos, no text, no letters, no numbers, no watermarks.
 

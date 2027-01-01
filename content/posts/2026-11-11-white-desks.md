@@ -9,6 +9,9 @@ thumbnail: "https://shop.r10s.jp/e-kurashi/cabinet/sku-img/004/sku-r0b85.jpg"
 thumbnail_alt: "天板も脚も白い、まっすぐな形の机"
 thumbnail_credit: "山善 くらしのeショップ(楽天市場の直営店)"
 thumb_fit: true
+board_style: scene         # 看板を、Gemini で作った青白い部屋の絵＋題＋物の写真にする(2027-01-01 本人「他の特集ページと合わせたい」)
+board_image: "/assets/boards/white-desks.jpg"
+board: {lead: "4千円台から選べる", title: "脚まで白い机7選"}
 colors:
   - {name: ホワイト, hex: "#F7F6F2"}
   - {name: オフホワイト, hex: "#F4F1EA"}

@@ -674,7 +674,7 @@ a.mx-row:hover { background: #fff; }
   padding: 1.8cqw 2.4cqw; box-shadow: 0 14px 26px -14px rgba(64,92,130,.45); }
 .sb-label small { display: block; font: 700 max(10px, 1.6cqw)/1.5 var(--f-disp); letter-spacing: .02em; white-space: nowrap; color: var(--oak-d); }
 .sb-label b { display: block; font: 900 max(16px, 3.6cqw)/1.3 var(--f-disp); color: var(--cocoa); margin-top: .4cqw; }
-.sb-cards { position: absolute; left: 5%; top: 44%; width: 39%; display: grid; grid-template-columns: repeat(var(--top), 1fr); gap: 1.2cqw; }
+.sb-cards { position: absolute; left: 5%; top: 44%; width: 39%; display: grid; grid-template-columns: repeat(var(--top), minmax(0, 1fr)); gap: 1.2cqw; }
 .sb-card { grid-row: calc(var(--r) + 1); grid-column: calc(var(--c) + 1); display: block; background: #fff; border-radius: 8px; padding: .7cqw;
   aspect-ratio: 1; box-shadow: 0 12px 20px -14px rgba(64,92,130,.55); transition: transform .2s ease; }
 .sb-card:nth-child(n) { transform: translateX(calc(var(--r) * 50% + var(--r) * .6cqw)); }
@@ -683,7 +683,7 @@ a.mx-row:hover { background: #fff; }
 .sb-card:focus-visible { outline: 3px solid var(--oak-d); outline-offset: 3px; }
 @media (max-width: 560px) {
   .sb-label { max-width: 58%; padding: 2.4cqw 3cqw; }
-  .sb-cards { top: 46%; width: 50%; gap: 1cqw; }
+  .sb-cards { top: 46%; width: min(50%, calc(var(--top) * 13.5%)); gap: 1cqw; } /* 3列2段のとき下の段が看板からはみ出さない幅(2027-01-01 デスクライト) */
 }
 @media (prefers-reduced-motion: reduce) { .sb-card { transition: none; } }
 /* {{drops:updown}}: しずくの代わりに上下の矢印(高さを手で動かせるか。2026-11-03 モニターアーム) */
