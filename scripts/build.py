@@ -180,6 +180,44 @@ def store_buttons(q: str, where: str, only: list[str] | None = None, official: d
     return '<div class="btns">' + "".join(out) + "</div>"
 
 
+def rich_item(i: int, it: dict, p: dict, colors: str, cname: str, credit: str) -> str:
+    """物1つを、写真を何枚も使って詳しく見せる(products の中の detail:)。書き方は docs/WRITING.md の「1つずつ詳しく見せる」"""
+    d = it["detail"]
+
+    def pic(x: dict, alt: str, w: int = 500) -> str:
+        # zoom: "2.2 50% 30%" = 写真の一部を大きく見せる(倍率・横の位置・縦の位置)
+        z = (x.get("zoom") or "").split()
+        st = f' style="transform:scale({e(z[0])});transform-origin:{e(z[1])} {e(z[2])}"' if z else ""
+        return (f'<span class="ph"><img src="{e(sized(x["image"], w))}" alt="{e(alt)}"{st} '
+                'loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>')
+
+    views = "".join(f'<li>{pic(v, it["name"] + " " + v["label"])}<span class="cap">{e(v["label"])}</span></li>' for v in d["views"])
+    points = "".join(f'<li>{pic(x, x["title"], 400)}<div><b>{e(x["title"])}</b><span>{e(x["text"])}</span></div></li>' for x in d["points"])
+    spec = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in d["spec"])
+    notes = "".join(f"<li>{e(x)}</li>" for x in d["notes"])
+    btns = store_buttons(it.get("q") or it["name"], p["slug"], it.get("stores"), it.get("official"))
+    return f"""<section class="rich" id="item-{i}">
+  <div class="rich-top">
+    <div class="rich-main">{pic(it, it["name"], 600)}</div>
+    <div>
+      <h3>{e(it['name'])}</h3>
+      <div class="meta"><span class="price">{e(it.get('price'))}</span>{colors}<span>{e(cname)}</span></div>
+      <p>{e(it.get('note'))}</p>
+      <p><b class="fit">こんな人に</b>{e(d['fit'])}</p>
+      {btns}
+    </div>
+  </div>
+  <ul class="rich-views">{views}</ul>
+  <h4>この椅子のいいところ</h4>
+  <ul class="rich-points">{points}</ul>
+  <details class="rich-more" open><summary>大きさと仕様</summary><dl>{spec}</dl></details>
+  <div class="rich-note"><b>買う前に知っておきたいこと</b><ul>{notes}</ul></div>
+  {btns}
+  {credit}
+</section>
+"""
+
+
 def sized(url: str, w: int) -> str:
     """写真の配信が縮める指定に対応していれば、表示の大きさに合わせて縮めた URL にする(2026-11-02 表示を軽くする)。
     Shopify・Creative(width=)と imgix・Fractal(w=)と、ロジクール(URL の途中に w_幅。2026-11-03 5MB が 9KB に)。ほかの置き場所はそのまま"""
@@ -1232,6 +1270,9 @@ def build_post(p: dict, posts: list[dict]) -> str:
         colors = "".join(f'<i style="background:{e(x["hex"])}" title="{e(x["name"])}"></i>' for x in it.get("colors") or [])
         cname = "・".join(x["name"] for x in it.get("colors") or [])
         credit = f'<p class="it-credit">画像: {e(it["image_credit"])}</p>' if it.get("image_credit") else ""
+        if it.get("detail"):  # 1つずつ詳しく見せる形(2027-01-01 本人「1つ1つの椅子の情報をもっと充実させたい」)
+            items += rich_item(i, it, p, colors, cname, credit)
+            continue
         items += f"""<section class="item" id="item-{i}">
   {img}
   <div class="it-body">
@@ -1246,6 +1287,9 @@ def build_post(p: dict, posts: list[dict]) -> str:
 """
     if items:
         items = f'<div class="items-list">{items}</div>'
+        if 'class="rich-more"' in items:  # 仕様の表は、スマホでは畳んでおく(長くなりすぎるため)
+            items += ("<script>if(innerWidth<=640)document.querySelectorAll('.rich-more')"
+                      ".forEach(function(d){d.open=false})</script>")
     # 本文に <!-- after-items --> があれば、そこから後ろ(選び方・比べ表など)を商品の下に出す。
     # 長い説明で商品が下に押しやられないように(2026-11-01 PCケースの記事で選び方を厚くしたとき)
     html_ = mini_thumbs(p["html"], p)

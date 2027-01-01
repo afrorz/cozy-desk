@@ -1184,3 +1184,50 @@ footer .wrap { position: relative; }
   .sa-odai { flex-wrap: wrap; padding: 14px 16px; }
   .sa-odai a { margin-left: 0; }
 }
+
+/* ── 1つずつ詳しく見せる形(products の detail:)。2027-01-01 白いゲーミングチェアから ── */
+.rich { background: var(--milk); border-radius: var(--radius); padding: 22px; scroll-margin-top: 20px; min-width: 0; }
+.rich h3 { font-family: var(--f-disp); font-weight: 700; font-size: 19px; line-height: 1.5; margin: 0 0 6px; }
+.rich h4 { font-family: var(--f-disp); font-weight: 700; font-size: 15px; margin: 24px 0 10px; }
+.rich p { margin: 10px 0 0; font-size: 14px; }
+.rich ul { list-style: none; margin: 0; padding: 0; }
+.rich .meta { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--mute); flex-wrap: wrap; }
+.rich .meta .price { font-family: var(--f-num); color: var(--cocoa); font-size: 14px; margin-right: 6px; }
+.rich .meta i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; border: 1px solid var(--line); }
+.rich .ph { display: block; overflow: hidden; background: #fff; }
+.rich .ph img { width: 100%; height: 100%; object-fit: contain; }
+.rich-top { display: grid; grid-template-columns: 300px 1fr; gap: 24px; align-items: center; }
+.rich-main .ph { aspect-ratio: 1; }
+.rich .fit { display: inline-block; font-size: 12px; background: var(--linen); border: 1px solid var(--line); border-radius: 999px; padding: 0 10px; margin-right: 8px; color: var(--buy); }
+.rich .btns { margin-top: 14px; }
+.rich .btn { font-size: 13px; padding: 7px 16px; }
+.rich .rich-views { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 18px; }
+.rich-views .ph { aspect-ratio: 1; border: 1px solid var(--line); border-radius: 11px; }
+.rich-views .cap { display: block; text-align: center; font-size: 12px; line-height: 1.5; color: var(--mute); margin-top: 5px; }
+.rich-points { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.rich-points li { display: grid; grid-template-columns: 112px 1fr; gap: 14px; align-items: center; background: var(--linen); border-radius: 12px; padding: 10px; }
+.rich-points .ph { width: 112px; height: 112px; border-radius: 8px; }
+.rich-points .ph img { object-fit: cover; }
+.rich-points b { display: block; font-size: 14px; line-height: 1.5; }
+.rich-points div span { display: block; font-size: 12.5px; line-height: 1.7; color: var(--mute); margin-top: 3px; }
+.rich-more { margin-top: 22px; }
+.rich-more summary { font-family: var(--f-disp); font-weight: 700; font-size: 15px; cursor: pointer; background: var(--linen); border-radius: 10px; padding: 8px 14px; }
+.rich-more dl { margin: 6px 0 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; font-size: 13px; }
+.rich-more dl div { display: grid; grid-template-columns: 104px 1fr; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); line-height: 1.6; }
+.rich-more dt { color: var(--mute); }
+.rich-more dd { margin: 0; }
+.rich-note { margin-top: 20px; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; font-size: 13px; }
+.rich-note li { margin-top: 4px; padding-left: 1em; text-indent: -1em; }
+.rich-note li::before { content: "・"; }
+@media (max-width: 640px) {
+  .rich { padding: 16px; }
+  .rich-top { grid-template-columns: 1fr; gap: 12px; }
+  .rich-main .ph { aspect-ratio: 4/3; }
+  .rich .rich-views { gap: 6px; }
+  .rich-views .cap { font-size: 11px; }
+  .rich-points { gap: 8px; }
+  .rich-points li { grid-template-columns: 1fr; gap: 8px; align-content: start; }
+  .rich-points .ph { width: 100%; height: 120px; }
+  .rich-points b { font-size: 13px; }
+  .rich-more dl { grid-template-columns: 1fr; }
+}
