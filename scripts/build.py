@@ -196,6 +196,7 @@ def rich_item(i: int, it: dict, p: dict, colors: str, cname: str, credit: str) -
     spec = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in d["spec"])
     notes = "".join(f"<li>{e(x)}</li>" for x in d["notes"])
     btns = store_buttons(it.get("q") or it["name"], p["slug"], it.get("stores"), it.get("official"))
+    noun = {"chair": "この椅子", "desk": "この机"}.get(p["category"], "これ")
     return f"""<section class="rich" id="item-{i}">
   <div class="rich-top">
     <div class="rich-main">{pic(it, it["name"], 600)}</div>
@@ -208,7 +209,7 @@ def rich_item(i: int, it: dict, p: dict, colors: str, cname: str, credit: str) -
     </div>
   </div>
   <ul class="rich-views">{views}</ul>
-  <h4>この椅子のいいところ</h4>
+  <h4>{noun}のいいところ</h4>
   <ul class="rich-points">{points}</ul>
   <details class="rich-more" open><summary>大きさと仕様</summary><dl>{spec}</dl></details>
   <div class="rich-note"><b>買う前に知っておきたいこと</b><ul>{notes}</ul></div>
